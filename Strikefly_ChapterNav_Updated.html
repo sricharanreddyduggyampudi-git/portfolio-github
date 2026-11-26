@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F1F1F1">
+<title>Strikefly — Portfolio Case Study</title>
+<style>
+
+:root{--paper:#f2f1eb;--ink:#24211e;--muted:#77716b;--line:#d8d2c9;--brown:#71452f;--leather:#9a6848;--soft:#e9e1d9;--dark:#2d211b;--mono:"Courier New",monospace;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:145px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;position:sticky;top:0;background:rgba(242,241,235,.96);backdrop-filter:blur(12px);z-index:30}
+.brand{font-weight:800;letter-spacing:-.04em;font-size:18px}.brand span{color:var(--brown)}
+.meta,.eyebrow,.index,.caption,.tag{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+main{max-width:1560px;margin:auto}.wrap{width:min(1220px,86vw);margin:0 auto}h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(64px,10vw,138px);line-height:.88;letter-spacing:-.08em;margin:18px 0 26px;font-weight:800}
+h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-.055em;margin:12px 0 20px;max-width:960px}
+h3{font-size:clamp(19px,2vw,22px);line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+p{font-size:15px;line-height:1.75;color:#625d57;max-width:74ch;margin:0 0 14px}
+.lead{font-size:clamp(18px,1.8vw,23px);line-height:1.5;letter-spacing:-.02em;color:#51483f;max-width:750px}
+.hero{padding:0 0 62px}
+.hero-visual{height:min(66vw,690px);min-height:390px;background:#090909;position:relative;display:grid;place-items:center;overflow:hidden}
+.hero-visual:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(113,69,47,.12),transparent 48%);pointer-events:none}
+.hero-title{position:relative;z-index:1;color:#f7f5f1;font-size:clamp(34px,5.2vw,72px);line-height:1;letter-spacing:-.065em;font-weight:800;margin:0;text-align:center}
+.hero-copy{padding:42px 0 0;display:grid;grid-template-columns:1.15fr .85fr;gap:7vw;align-items:start}
+.hero-copy .eyebrow{display:block;color:var(--brown);margin-bottom:16px}
+.hero-copy .lead{margin:0}
+.hero-note{font:11px/1.7 var(--mono);color:var(--muted);max-width:360px;margin-top:20px}
+.hero-meta{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:34px}
+.hero-meta-item{padding:17px 20px 17px 0;border-right:1px solid var(--line)}
+.hero-meta-item+ .hero-meta-item{padding-left:22px}
+.hero-meta-item:last-child{border-right:0}
+.hero-meta-item span{display:block;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.hero-meta-item strong{font-size:14px;font-weight:600}
+section{padding:86px 0;border-top:1px solid var(--line);scroll-margin-top:145px}
+.section-head{display:block;margin-bottom:36px;max-width:980px}
+.section-head .index{display:block;color:var(--brown);margin-bottom:10px}.section-head h2{margin:0 0 19px}
+.section-head p{margin:0 0 12px;max-width:78ch}.section-head p:last-child{margin-bottom:0}
+.ph{min-height:300px;background:#e8e0d8;border:1px solid #ded2c7;position:relative;display:grid;place-items:center;overflow:hidden}
+.ph:before,.ph:after{content:"";position:absolute;border:1px solid rgba(113,69,47,.18);border-radius:50%;aspect-ratio:1;pointer-events:none}
+.ph:before{width:58%}.ph:after{width:38%}.ph.large{min-height:470px}.ph.tall{min-height:400px}.ph.compact{min-height:225px}
+.ph.dark{background:#30241e;border-color:#30241e}.ph.dark:before,.ph.dark:after{border-color:rgba(224,193,163,.23)}
+.ph-content{position:relative;z-index:1;max-width:510px;text-align:center;padding:26px}
+.ph-content strong{display:block;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brown);margin-bottom:10px}
+.ph-content span{display:block;color:#746960;font-size:13px;line-height:1.55}
+.ph.dark .ph-content strong{color:#e3c4a6}.ph.dark .ph-content span{color:#d5c7ba}
+.caption{display:flex;justify-content:space-between;gap:15px;padding:10px 0 0;font-size:9px}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.callout{font-size:clamp(25px,3.2vw,40px);letter-spacing:-.05em;line-height:1.14;max-width:780px;margin:0 0 20px}
+.note{border-top:1px solid var(--line);padding:17px 0;margin-top:28px;display:grid;grid-template-columns:155px 1fr;gap:22px}
+.note strong{font-size:16px}.note p{margin:0}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:34px 0}
+.stat{background:var(--paper);padding:22px}.stat strong{font-size:26px;letter-spacing:-.05em;display:block}
+.stat span{display:block;font:10px var(--mono);text-transform:uppercase;color:var(--muted);margin-top:5px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
+.info{background:#fbfaf6;padding:20px}.info b{font-size:17px;display:block}.info span{font:10px var(--mono);color:var(--brown);text-transform:uppercase}
+.info small{display:block;font-size:12px;color:#6e665e;margin-top:8px;line-height:1.55}
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.method,.component{border-top:1px solid var(--line);padding-top:16px}.method .tag,.component .tag{color:var(--brown)}
+.method h3,.component h3{margin:14px 0 8px}.method p,.component p{font-size:14px}
+.sequence{border-top:1px solid var(--line)}.sequence-item{display:grid;grid-template-columns:42px 1fr;gap:18px;padding:17px 0;border-bottom:1px solid var(--line)}
+.sequence-item .n{font:11px var(--mono);color:var(--brown)}.sequence-item h3{margin:0 0 5px}.sequence-item p{margin:0;font-size:14px}
+.parameter-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.parameter-list span{border:1px solid #d5c8bd;padding:9px 12px;font:10px var(--mono);text-transform:uppercase;color:#655548}
+table{width:100%;border-collapse:collapse;margin-top:24px;background:#fbfaf6;font-size:13px}
+th,td{border:1px solid var(--line);padding:14px 13px;text-align:left;vertical-align:top}
+th{background:#e9e0d8;color:#574333;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em}td{color:#625d57;line-height:1.5}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0}
+.swatch{height:90px;padding:10px;display:flex;align-items:end;font:10px var(--mono);color:#fff}
+.swatch.light{color:#33261e}.material-strip{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:24px}
+.material-sample{height:160px;display:flex;align-items:end;padding:15px;color:white;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(135deg,#603d2d,#b17b53 48%,#75462f)}
+.material-sample.fabric{background:linear-gradient(135deg,#d9d3c6,#b9b0a1 48%,#e6ded0);color:#544a40}
+.chapter-nav{position:sticky;top:72px;z-index:25;background:rgba(242,241,235,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.chapter-nav::-webkit-scrollbar{display:none}
+.chapter-inner{width:min(1430px,92vw);margin:auto;display:flex;align-items:center;gap:5px;min-height:58px;white-space:nowrap}
+.chapter-label{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 14px 0 0;flex-shrink:0}
+.chapter-link{font:10px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#77716b;text-decoration:none;padding:11px 12px;border-radius:2px;transition:background .2s,color .2s}
+.chapter-link:hover,.chapter-link.active{background:var(--brown);color:#fff}
+.read-progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--brown);z-index:50}
+.back-top{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:18px var(--sans);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s;z-index:35}
+.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in-view{opacity:1;transform:none}
+footer{padding:48px 7vw 64px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:25px;color:var(--muted);font:10px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:760px){header{padding:0 6vw}.meta{display:none}.wrap{width:88vw}.hero-visual{height:62vh;min-height:340px}.hero-copy{grid-template-columns:1fr;gap:18px;padding-top:30px}.hero-meta{grid-template-columns:1fr}.hero-meta-item,.hero-meta-item+.hero-meta-item{padding:14px 0;border-right:0;border-bottom:1px solid var(--line)}.hero-meta-item:last-child{border-bottom:0}.chapter-nav{top:72px}.chapter-inner{width:94vw;min-height:52px}.chapter-label{display:none}.chapter-link{padding:10px 11px}.ph.large{min-height:340px}.ph.tall{min-height:300px}section{padding:65px 0}.grid-two,.grid-three,.method-grid{grid-template-columns:1fr}.stat-grid,.info-grid{grid-template-columns:1fr}.note{grid-template-columns:1fr;gap:7px}.material-strip{grid-template-columns:1fr}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition-duration:.01ms!important}}
+
+
+
+/* Unified portfolio system — shared across all project pages */
+:root{
+  --paper:#f5f4f0;--white:#fbfaf7;--surface:#fbfaf7;--ink:#20211f;--muted:#777873;
+  --line:#dcdad4;--portfolio-accent:#684a36;--portfolio-dark:#20211f;
+  --sans:Inter,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --page:min(1240px,88vw);--header:66px;
+  --brown:var(--portfolio-accent);--walnut:var(--portfolio-accent);--green:var(--portfolio-accent);
+  --purple:var(--portfolio-accent);--purple-deep:var(--portfolio-dark);--purple-soft:#eeeae4;
+  --dark:var(--portfolio-dark);--deep:var(--portfolio-dark);
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 58px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:none;width:100%;margin:0 auto}
+.wrap{width:var(--page);max-width:1240px;margin:0 auto}
+h2{font-size:clamp(34px,4.2vw,58px);line-height:1.04;letter-spacing:-.065em;font-weight:650;color:var(--ink)}
+h3{font-size:clamp(19px,1.8vw,22px);line-height:1.22;letter-spacing:-.04em;font-weight:650;color:var(--ink)}
+p{font-size:14px;line-height:1.8;color:#62645e}
+.eyebrow,.index,.caption,.tag,.spec-label,.meta-label{font:9px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.site-header{height:var(--header);padding:0 6vw;display:flex;align-items:center;justify-content:space-between;gap:24px;position:sticky;top:0;background:rgba(245,244,240,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:100}
+.brand{font-size:16px;font-weight:800;letter-spacing:-.05em;white-space:nowrap;color:var(--ink);text-decoration:none}
+.brand span{color:var(--portfolio-accent)}
+.header-meta{display:flex;align-items:center;gap:18px;color:var(--muted);font:9px var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.header-link{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;text-decoration:none}
+.header-link:hover{color:var(--portfolio-accent)}
+.chapter-bar{position:sticky;top:var(--header);z-index:90;background:rgba(245,244,240,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.chapter-bar::-webkit-scrollbar{display:none}
+.chapter-inner{width:var(--page);max-width:1240px;margin:auto;display:flex;align-items:center;gap:14px;min-height:50px;white-space:nowrap}
+.chapter-label{flex:0 0 auto;font:9px var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.chapter-links{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px 0;min-width:0;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.chapter-links::-webkit-scrollbar{display:none}
+.chapter-links a{flex:0 0 auto;padding:8px 10px;border:1px solid transparent;border-radius:2px;font:9px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#81817b;text-decoration:none;transition:background .2s,color .2s}
+.chapter-links a:hover{color:var(--portfolio-accent);background:#eeeae4}
+.chapter-links a.active{color:#fff;background:var(--portfolio-accent);border-color:var(--portfolio-accent)}
+.landing-stage{width:100%;height:100svh;min-height:520px;background:#050505;color:#f7f6f2;display:grid;place-items:center;overflow:hidden;position:relative}
+.landing-title{color:#f7f6f2;font-family:var(--sans);font-size:clamp(40px,5vw,68px);font-weight:700;line-height:1;letter-spacing:-.065em;text-align:center;margin:0;padding:20px}
+.project-summary{background:var(--paper);padding:48px 0 56px;border-bottom:1px solid var(--line)}
+.summary-wrap{width:var(--page);max-width:1240px;margin:0 auto}
+.summary-overview{display:grid;grid-template-columns:.68fr 1.32fr;gap:6vw;align-items:start;padding-bottom:34px;border-bottom:1px solid var(--line)}
+.summary-kicker{padding-top:7px;color:var(--portfolio-accent);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.summary-description{max-width:850px;margin:0 0 16px;color:#343531;font-size:clamp(19px,1.9vw,25px);line-height:1.5;letter-spacing:-.03em}
+.summary-note{max-width:650px;margin:0;padding-left:14px;border-left:2px solid var(--portfolio-accent);color:var(--muted);font:10px/1.8 var(--mono)}
+.summary-facts{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:0}
+.summary-fact{padding:17px 20px 6px 0;border-right:1px solid var(--line)}
+.summary-fact+.summary-fact{padding-left:22px}
+.summary-fact:last-child{border-right:0}
+.summary-fact span{display:block;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.summary-fact strong{font-size:13px;line-height:1.5;font-weight:600;color:var(--ink)}
+section{padding:88px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--header) + 58px)}
+.section-head{display:block;max-width:1000px;margin-bottom:40px}
+.section-head .index{display:block;color:var(--portfolio-accent);padding:0;margin-bottom:12px;white-space:normal}
+.section-head h2{margin:0 0 18px;max-width:960px}
+.section-head p{max-width:82ch;margin:0 0 12px}.section-head p:last-child{margin-bottom:0}
+.ph,.placeholder{background:#eeece6;border-color:#dfddd5}
+.ph::before,.ph::after,.placeholder::before,.placeholder::after{border-color:rgba(104,74,54,.13)}
+.ph.dark,.placeholder.dark,.dark-band{background:#242421;border-color:#242421}
+.ph.dark .ph-content strong,.placeholder.dark .placeholder-content strong{color:#d6c1aa}
+.ph.dark .ph-content span,.placeholder.dark .placeholder-content span{color:#d0cec7}
+.stat strong,.data b{color:var(--portfolio-accent)}
+.method .tag,.component .tag,.feature .tag,.sequence-item .n,.layer .num,.info span{color:var(--portfolio-accent)}
+.note{border-color:var(--line)}
+footer{background:#20211f;color:#d3d1ca;border:0;padding:34px 6vw 40px;display:flex;justify-content:space-between;gap:25px;font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.read-progress{position:fixed;z-index:120;left:0;top:0;height:3px;width:0;background:var(--portfolio-accent);pointer-events:none}
+.back-top{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border:1px solid #c9c4ba;background:rgba(251,250,247,.96);color:var(--portfolio-accent);display:grid;place-items:center;z-index:110;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;cursor:pointer}
+.back-top.visible{opacity:1;pointer-events:auto;transform:none}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}.reveal.in-view{opacity:1;transform:none}
+.skip-link{position:fixed;top:8px;left:8px;z-index:200;transform:translateY(-150%);background:#20211f;color:#fff;padding:10px 14px}.skip-link:focus{transform:translateY(0)}
+/* Alert feedback retains its semantic amber and red levels; the former purple base is removed. */
+.alert-level{background:#eeece6;border-top-color:var(--portfolio-accent)}
+.alert-level:nth-child(4){border-color:#b17d2c;background:#f4ecd9}
+.alert-level:nth-child(5),.alert-level:nth-child(6){background:#f1e5e1;border-color:#bb6655}
+.alert-level b{color:var(--portfolio-accent)}
+@media(max-width:900px){.chapter-inner{gap:10px}.chapter-label{display:none}}
+@media(max-width:760px){
+ :root{--page:88vw}
+ .site-header{padding:0 6vw}.header-meta{display:none}.header-link{font-size:8px}
+ .chapter-inner{width:94vw;min-height:48px}.chapter-links a{padding:8px 9px;font-size:8px}
+ .landing-stage{min-height:520px;height:100svh}.landing-title{font-size:clamp(38px,10vw,58px)}
+ .project-summary{padding:34px 0 42px}.summary-overview{grid-template-columns:1fr;gap:16px;padding-bottom:26px}
+ .summary-facts{grid-template-columns:1fr}.summary-fact,.summary-fact+.summary-fact{padding:14px 0;border-right:0;border-bottom:1px solid var(--line)}
+ .summary-fact:last-child{border-bottom:0}.wrap{width:88vw}
+ section{padding:65px 0}.note{grid-template-columns:1fr;gap:8px}footer{flex-direction:column;padding:28px 6vw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+
+.chapter-links:focus-visible{outline:2px solid var(--portfolio-accent);outline-offset:-2px}
+.chapter-links a:focus-visible{outline:2px solid var(--portfolio-accent);outline-offset:2px}
+
+</style>
+<link rel="stylesheet" href="project-case.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to case study</a>
+<div class="read-progress" id="readProgress" aria-hidden="true"></div>
+<div class="landing-stage" id="top"><img class="landing-image" src="assets/strikefly/image-1.png" alt="Strikefly leather drawstring bag for boxing gloves"><h1 class="landing-title">Strikefly</h1></div>
+<header class="site-header">
+  <a class="brand" href="#top"><span>Strikefly</span> / LEATHER & FABRIC</a>
+  <div class="header-meta">MATERIAL EXPLORATION / PRODUCT DESIGN</div>
+  <div class="header-actions">
+    <a class="header-link" href="index.html">Home</a>
+    <a class="header-link" href="design-yard.html">Design Yard</a>
+  </div>
+</header>
+<nav class="chapter-bar" aria-label="Case study chapters">
+  <div class="chapter-inner"><span class="chapter-label">On this page</span><div class="chapter-links" id="chapterLinks"></div></div>
+</nav>
+<section class="project-summary" aria-label="Project introduction">
+  <div class="summary-wrap">
+    <div class="summary-overview">
+      <div class="summary-kicker">Product design / Material exploration</div>
+      <div>
+        <p class="summary-description">A leather drawstring bag designed specifically for boxing gloves—bringing together the practicality of sports storage with a material-led identity inspired by the agility and geometry of a dragonfly.</p>
+        <p class="summary-note">A 10-day material exploration project focused on leather, craft techniques and the translation of a natural reference into a functional sports accessory.</p>
+      </div>
+    </div>
+    <div class="summary-facts"><div class="summary-fact"><span>Project</span><strong>Strikefly / Leather drawstring bag</strong></div><div class="summary-fact"><span>Role & context</span><strong>Individual project · D Sri Charan Reddy · Semester IV</strong></div><div class="summary-fact"><span>Duration</span><strong>10 days</strong></div></div>
+  </div>
+</section>
+<main id="main-content">
+<section><div class="wrap"><div class="section-head"><span class="index">01 / Brief</span><h2>A dedicated place for the equipment that travels with the boxer.</h2>
+<p>The project set out to create a product using leather as its primary material, with the exploration centred on the qualities of leather and the craft techniques that can shape it. The product direction became a drawstring bag for boxing gloves: an everyday carry object that needed to accommodate bulky sports equipment while expressing something of the sport itself.</p>
+<p>Boxers often carry gloves separately in plastic or general-purpose gym bags. These solutions can feel poorly suited to the shape and care requirements of the gloves. The design challenge was to create a bag that felt purpose-built, durable and visually distinctive without becoming oversized or complicated to use.</p></div>
+<div class="case-media"><img src="assets/strikefly/image-2.png" alt="Boxing gloves and existing carry context" loading="lazy"></div>
+<div class="caption"><span>Project brief</span><span>Boxing equipment / Carry solution</span></div></div></section>
+
+<section><div class="wrap"><div class="section-head"><span class="index">02 / Overview</span><h2>Sport utility, expressed through material and detail.</h2>
+<p>Strikefly takes the familiar drawstring-bag format and gives it a more considered material identity. Genuine goat leather—identified in the project as Moroccan leather—was selected for its natural grain, flexible structure and balance of softness with durability. A dragonfly-inspired linear motif gives the bag a visual signature, connecting the product's appearance with qualities associated with boxing: agility, lightness and precision.</p>
+<p>The result is intended to sit between a basic sports sack and a larger leather duffle: compact enough for glove-specific use, but distinctive enough to feel like a personal sports accessory.</p></div>
+<div class="grid-two"><div><div class="case-media"><img src="assets/strikefly/image-3.png" alt="Strikefly drawstring bag front and back silhouette" loading="lazy"></div><div class="caption"><span>Product form</span><span>Drawstring typology</span></div></div>
+<div><div class="case-media"><img src="assets/strikefly/image-4.png" alt="Goat leather surface grain and dragonfly motif detail" loading="lazy"></div><div class="caption"><span>Leather / Dragonfly motif</span><span>Material identity</span></div></div></div></div></section>
+
+<section><div class="wrap"><div class="section-head"><span class="index">03 / Inspiration & design narrative</span><h2>Borrowing the dragonfly's sense of movement.</h2>
+<p>The dragonfly became the central visual reference for Strikefly. Its light, aerodynamic wings and agile movement suggest qualities that also matter in boxing: speed, control and the ability to adapt quickly. Rather than applying the insect as a literal illustration, the design translates its wing structure into a geometric linear pattern across the leather surface.</p>
+<p>This gives the bag an identity connected to its purpose without relying on conventional sports graphics. The motif is intended to feel precise and controlled—an expressive detail balanced against the understated form of the drawstring bag.</p></div>
+<div class="split"><div class="case-media"><img src="assets/strikefly/image-5.png" alt="Dragonfly wing geometry and linear pattern study" loading="lazy"></div>
+<div><div class="callout">A natural structure, translated into a crafted surface detail.</div><p>The wing pattern connects the material to the story. Its linework brings visual movement to a restrained silhouette, while the leather gives the graphic a tactile quality that can age and develop character through use.</p>
+<p>The original project describes the motif as laser-etched or stitched. The final image should confirm which technique was applied before the process is labelled definitively.</p></div></div>
+</div></section>
+
+<section><div class="wrap"><div class="section-head"><span class="index">04 / User research & understanding</span><h2>Designed around the way gloves are carried before and after training.</h2>
+<p>The defined audience includes amateur and professional boxers, boxing trainees and gym-goers involved in combat sports. Trainers, sports clubs and boxing academies form a secondary audience as potential buyers or distributors. The project frames its core user as an active, style-conscious person who needs a functional accessory that can handle regular use.</p>
+<p>The research persona, Rahul Verma, is a 26-year-old amateur boxer and fitness trainer. His pain points include carrying gloves separately, using bags that do not fit them properly, and wanting an alternative to plastic or nylon that feels more durable and considered.</p></div>
+<div class="stat-grid"><div class="stat"><strong>18–40</strong><span>Defined target age range</span></div><div class="stat"><strong>Primary</strong><span>Boxers / trainees / gym-goers</span></div><div class="stat"><strong>Secondary</strong><span>Trainers / clubs / academies</span></div></div>
+<div class="split"><div class="case-media"><img src="assets/strikefly/image-7-persona.png" alt="User persona Rahul Verma" loading="lazy"></div>
+<div><div class="component"><span class="tag">Pain point 01</span><h3>Gloves need their own space.</h3><p>Carrying gloves separately can be awkward and messy, while general gym bags may not accommodate their shape well.</p></div>
+<div class="component" style="margin-top:22px"><span class="tag">Pain point 02</span><h3>Equipment needs a durable companion.</h3><p>The user wants a material that can handle regular use and weight, rather than a disposable-feeling plastic or nylon bag.</p></div>
+<div class="component" style="margin-top:22px"><span class="tag">Need 03</span><h3>Function should still feel personal.</h3><p>The bag should reflect the user's connection to the sport through its visual identity and considered details.</p></div></div></div></div></section>
+
+<section><div class="wrap"><div class="section-head"><span class="index">05 / User journey & usage context</span><h2>The bag has to work across the full training routine.</h2>
+<p>The usage journey follows three moments: packing before the gym, carrying the bag in transit, and storing gloves after training. Each moment reveals a different expectation. Before training, the user wants the gloves contained without affecting other belongings. In transit, the bag becomes a visible personal accessory. After training, quick access and separation for sweaty gloves become more important.</p></div>
+<div class="sequence">
+<div class="sequence-item"><span class="n">01</span><div><h3>Before training — pack and separate</h3><p>The gloves are placed into the bag. The user wants them to remain contained and not transfer odour or dirt to other belongings. The project identifies breathable lining or a partition as an opportunity to explore.</p></div></div>
+<div class="sequence-item"><span class="n">02</span><div><h3>In transit — carry with confidence</h3><p>The bag moves between home, gym and training centre. Its form and finish become part of the user's everyday appearance, so the product needs to feel as considered as it is practical.</p></div></div>
+<div class="sequence-item"><span class="n">03</span><div><h3>After training — stow quickly</h3><p>The user puts the gloves away after a session. An accessible drawstring opening supports quick stowing, while separation and ventilation remain important needs to consider.</p></div></div></div>
+<div class="case-media"><img src="assets/strikefly/image-8-journey.png" alt="Pre-gym, in-transit and post-training usage scenario board" loading="lazy"></div>
+<div class="caption"><span>Pre-gym / In transit / Post-training</span><span>Usage journey</span></div>
+<div class="note"><strong>Observed and less-visible needs</strong><p>The project separates practical expectations—easy carrying, a snug fit, durability and a simple opening—from less-visible needs such as personal identity, ventilation, protection from leather degradation and opportunities for personalisation.</p></div></div></section>
+
+<section><div class="wrap"><div class="section-head"><span class="index">06 / Market & competitive research</span><h2>A gap between low-cost sports sacks and oversized leather duffles.</h2>
+<p>The market review compared three broad solutions: lightweight nylon drawstring bags, ventilated mesh glove bags and branded leather duffles. Each serves part of the need, but none combines the compactness of a glove-specific bag with the material quality and visual character associated with premium leather accessories.</p>
+<p>The gap identified in the project was a medium-sized, stylish leather bag designed specifically around boxing gloves, with a distinctive identity rather than a generic sports-bag appearance.</p></div>
+<div class="case-media"><img src="assets/strikefly/image-9-competitive.png" alt="Competitive product board comparing nylon, mesh and leather bags" loading="lazy"></div>
+<div class="caption"><span>Existing product categories</span><span>Nylon / Mesh / Leather duffle</span></div>
+<table><thead><tr><th>Product type</th><th>Material</th><th>Strength</th><th>Gap identified</th></tr></thead>
+<tbody><tr><td>Generic drawstring bag</td><td>Nylon</td><td>Lightweight and low cost</td><td>Limited protection and shorter perceived lifespan</td></tr>
+<tr><td>Ventilated glove bag</td><td>Synthetic mesh</td><td>Allows airflow</td><td>Less emphasis on style and material durability</td></tr>
+<tr><td>Leather duffle</td><td>Leather</td><td>Premium appearance</td><td>Often larger than needed for carrying gloves alone</td></tr></tbody></table>
+<div class="note"><strong>Opportunity</strong><p>Strikefly responds to this gap with a medium-sized drawstring format, a leather body and a visual detail system that makes the bag specific to the sport.</p></div></div></section>
+
+<section><div class="wrap"><div class="section-head"><span class="index">07 / Material exploration</span><h2>Choosing a leather that balances character with everyday use.</h2>
+<p>The project identifies genuine tanned goat leather, referred to as Moroccan leather in the source document, as the selected material. Its soft touch, light weight, natural grain and flexible yet strong structure made it suitable for a bag that would be handled frequently and needed to conform around bulky gloves.</p>
+<p>The selection was also driven by the way the material could be worked. The project notes that goat leather is practical to cut and stitch for detailed designs, while its natural sheen and grain add visual depth. With use, the surface can develop a patina that gives the product a more individual character.</p></div>
+<div class="split"><div class="case-media"><img src="assets/strikefly/image-10-leather.png" alt="Selected goat leather sample and grain" loading="lazy"></div>
+<div><div class="callout">A material selected for both the way it feels and the way it can be made.</div>
+<p>The choice supports a balance between luxury and practicality. Its flexibility helps the drawstring form gather, while its natural surface gives the bag a distinctive finish. Weight, maintenance and cost remain important considerations when evaluating leather for a regularly used sports accessory.</p>
+<div class="parameter-list"><span>Soft touch</span><span>Natural grain</span><span>Flexible structure</span><span>Durability</span><span>Patina over time</span></div></div></div>
+<div class="grid-two" style="margin-top:24px">
+  <div>
+    <div class="case-media"><img src="assets/strikefly/leather-warm-brown.png" alt="Selected warm brown leather swatch" loading="lazy"></div>
+    <div class="caption"><span>Selected leather</span><span>Warm brown</span></div>
+  </div>
+  <div>
+    <div class="case-media"><img src="assets/strikefly/fabric-mockup-stage.png" alt="Fabric exploration at mock-up stage" loading="lazy"></div>
+    <div class="caption"><span>Fabric exploration</span><span>Mock-up stage</span></div>
+  </div>
+</div>
+<div class="caption"><span>Material character</span><span>Leather / Fabric study</span></div></div></section>
+
+<section><div class="wrap"><div class="section-head"><span class="index">08 / Craft & material direction</span><h2>Let the construction carry the visual identity.</h2>
+<p>Material exploration extended beyond choosing a leather. The project considered how stitching, embossing, appliqué and surface marking could contribute to the finished product. Machine stitching was used in the current prototype for consistent seams and strength; laser etching or embossing was considered for the dragonfly motif, with hand-stitch detailing identified as a possible premium finish.</p>
+<p>Personalisation was also considered through embossed initials or names, alternative wing patterns, colour variations and adjustable strap options. These were explored as possibilities for extending the product's identity, rather than documented as features already present in the final prototype.</p></div>
+<div class="grid-three">
+<div class="method"><span class="tag">01 / Seam construction</span><h3>Machine stitching</h3><p>Used in the current prototype to create consistent seams and provide a dependable stitched construction.</p></div>
+<div class="method"><span class="tag">02 / Surface detail</span><h3>Etching or embossing</h3><p>Considered for translating the dragonfly wing geometry into a repeatable surface motif.</p></div>
+<div class="method"><span class="tag">03 / Craft refinement</span><h3>Hand-stitch detailing</h3><p>Identified as a possible way to introduce a more crafted finish in a premium version.</p></div></div>
+<div class="case-media"><img src="assets/strikefly/image-11-craft.png" alt="Craft technique exploration board" loading="lazy"></div>
+<div class="caption"><span>Stitch / Emboss / Etch / Appliqué</span><span>Craft exploration</span></div></div></section>
+
+<section><div class="wrap"><div class="section-head"><span class="index">09 / Product development</span><h2>Testing the bag's form before presenting it in leather.</h2>
+<p>The development documentation shows a machine-stitched muslin mock-up in two states: with the mouth open and with the drawstring pulled closed. This gives the project a visible construction step before the final leather product photography. The mock-up records the bag's gathered form and opening behaviour, while the final product communicates the material and visual identity more fully.</p>
+<p>The source does not describe formal fit-test results, so this stage is presented as a documented prototype exploration rather than a validated user test.</p></div>
+<div class="grid-two"><div><div class="case-media"><img src="assets/strikefly/image-13-muslin-open.png" alt="Muslin prototype with drawstring opening open" loading="lazy"></div><div class="caption"><span>Mock-up</span><span>Open configuration</span></div></div>
+<div><div class="case-media"><img src="assets/strikefly/image-14-muslin-closed.png" alt="Muslin prototype with drawstring opening closed" loading="lazy"></div><div class="caption"><span>Mock-up</span><span>Closed configuration</span></div></div></div>
+<div class="note"><strong>Development sequence</strong><p>Muslin mock-up → opening and closure shown in two states → final leather product presentation. Add any intermediate pattern, cutting or stitching photographs when available to make the construction decisions more visible.</p></div></div></section>
+
+<section><div class="wrap"><div class="section-head"><span class="index">10 / Final product</span><h2>A glove-specific drawstring bag with a distinct material identity.</h2>
+<p>The final product brings the brief, material choice and visual reference together in one compact form. The leather body gives the bag its structure and surface character; the drawstring opening keeps access straightforward; and the long straps support shoulder carrying. The dragonfly-inspired motif gives the surface a graphic identity connected to the project's original inspiration.</p>
+<p>The design direction is intentionally specific: a medium-sized bag for boxing gloves, rather than a general-purpose gym bag or a large duffle. Its value comes from the combination of purpose, material and crafted detail.</p></div>
+<div class="strikefly-final-grid">
+  <div>
+    <div class="case-media"><img src="assets/strikefly/final-full-view.png" alt="Strikefly final leather drawstring bag full view" loading="lazy"></div>
+    <div class="caption"><span>Strikefly / Final product</span><span>Full view (landscape)</span></div>
+  </div>
+  <div>
+    <div class="case-media"><img src="assets/strikefly/final-in-use-portrait.png" alt="Strikefly leather bag carried in use" loading="lazy"></div>
+    <div class="caption"><span>Product in context</span><span>Carry &amp; scale (portrait)</span></div>
+  </div>
+</div></div></section>
+
+<section><div class="wrap"><div class="section-head"><span class="index">11 / Reflection</span><h2>A product identity shaped by material, use and natural reference.</h2>
+<p>Strikefly brings a natural inspiration into a sports accessory without losing sight of its practical purpose. The project identifies a space between inexpensive nylon drawstring bags and larger leather duffles, then explores how a glove-specific format can use leather to create a more durable and individual product.</p>
+<p>The material exploration also highlights the decisions that sit behind a finished object: how the leather feels, how it can be cut and stitched, how the opening gathers, and how a surface motif can be integrated into the product's identity.</p></div>
+<div class="grid-three">
+<div class="method"><span class="tag">LEARNING 01</span><h3>Material changes the character of the object.</h3><p>Leather gives a familiar drawstring form a different tactile and visual presence.</p></div>
+<div class="method"><span class="tag">LEARNING 02</span><h3>Purpose shapes proportion.</h3><p>A glove-specific bag can avoid the excess volume of a general-purpose duffle.</p></div>
+<div class="method"><span class="tag">LEARNING 03</span><h3>Craft can carry the story.</h3><p>The dragonfly-inspired surface detail creates a link between the natural reference and the sport.</p></div></div>
+<div class="note"><strong>Further possibilities</strong><p>The original document identifies ventilation panels, personalisation options and small-batch production as future opportunities. These are not presented as completed features of the current product.</p></div></div></section>
+</main>
+<footer class="case-prev-next-footer" aria-label="Project navigation"><div class="footer-nav-grid"><a class="footer-nav-card footer-nav-prev" href="Yayavara_Unified_Portfolio_UI.html"><span class="footer-nav-label">← Previous Project</span><span class="footer-nav-title">Yāyāvara</span></a><a class="footer-nav-card footer-nav-next" href="VIVUS_ChapterNav_Updated.html"><span class="footer-nav-label">Next Project →</span><span class="footer-nav-title">VIVUS</span></a></div></footer>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+<script>
+(() => {
+  const sections = [...document.querySelectorAll('main > section')];
+  const linksRoot = document.getElementById('chapterLinks');
+  const progress = document.getElementById('readProgress');
+  const backTop = document.getElementById('backTop');
+  const labels = sections.map((section, index) => {
+    if (!section.id) section.id = `chapter-${index + 1}`;
+    const indexText = section.querySelector('.index')?.textContent || '';
+    return indexText.replace(/^\s*\d+\s*\/\s*/, '').trim() || `Chapter ${index + 1}`;
+  });
+  sections.forEach((section, index) => {
+    const link = document.createElement('a');
+    link.href = `#${section.id}`;
+    link.textContent = `${String(index + 1).padStart(2, '0')} ${labels[index]}`;
+    linksRoot.appendChild(link);
+  });
+  const links = [...linksRoot.querySelectorAll('a')];
+  linksRoot.setAttribute('tabindex', '0');
+  linksRoot.setAttribute('aria-label', 'Case study sections. Use the mouse wheel here to scroll horizontally.');
+  const chapterBar = document.querySelector('.chapter-bar');
+  if (chapterBar) {
+    chapterBar.addEventListener('wheel', event => {
+      const maxScroll = linksRoot.scrollWidth - linksRoot.clientWidth;
+      if (maxScroll <= 0) return;
+      const verticalIntent = Math.abs(event.deltaY) > Math.abs(event.deltaX);
+      if (!verticalIntent) return; // Preserve native horizontal trackpad scrolling.
+      const canMove = event.deltaY > 0
+        ? linksRoot.scrollLeft < maxScroll - 1
+        : linksRoot.scrollLeft > 1;
+      if (!canMove) return; // At either end, allow the page itself to continue scrolling.
+      event.preventDefault();
+      linksRoot.scrollLeft += event.deltaY;
+    }, { passive: false });
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0}%`;
+    backTop.classList.toggle('visible', window.scrollY > window.innerHeight + 150);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const active = links.find(link => link.hash === `#${entry.target.id}`);
+        links.forEach(link => {
+          const isActive = link === active;
+          link.classList.toggle('active', isActive);
+          if (isActive) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        if (active) {
+          const container = linksRoot;
+          const itemRect = active.getBoundingClientRect();
+          const containerRect = container.getBoundingClientRect();
+          const isClipped = itemRect.left < containerRect.left + 2 || itemRect.right > containerRect.right - 2;
+          if (isClipped) {
+            const targetLeft = container.scrollLeft +
+              (itemRect.left - containerRect.left) -
+              (container.clientWidth - itemRect.width) / 2;
+            container.scrollTo({ left: targetLeft, behavior: reducedMotion ? 'auto' : 'smooth' });
+          }
+        }
+      });
+    }, { rootMargin: '-22% 0px -65% 0px', threshold: 0 });
+    sections.forEach(section => spy.observe(section));
+    if (!reducedMotion) {
+      const reveal = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in-view');
+          reveal.unobserve(entry.target);
+        });
+      }, { threshold: .08, rootMargin: '0px 0px -30px 0px' });
+      document.querySelectorAll('main section .section-head, main section .ph, main section .placeholder, main section .note, main section .stat-grid, main section .data-grid, main section .sequence, main section .alert-scale, main section .palette, main section .grid-two, main section .grid-three, main section .method-grid, main section .challenge-grid, main section .layers, main section .material-strip, main section table').forEach(el => {
+        el.classList.add('reveal');
+        reveal.observe(el);
+      });
+    }
+  }
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }));
+})();
+</script>
+</body></html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F1F1F1">
+<title>VIVUS — Portfolio Case Study</title>
+<style>
+
+:root{
+ --paper:#f2f1eb;--white:#fbfaf6;--ink:#242521;--muted:#777970;--line:#d8d8cf;
+ --walnut:#6c4a35;--wood:#9b7657;--sand:#e7dfd5;--foam:#e9e7df;--deep:#202724;
+ --mono:"Courier New",monospace;--sans:Arial,Helvetica,sans-serif
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;position:sticky;top:0;background:rgba(242,241,235,.95);backdrop-filter:blur(10px);z-index:20}
+.brand{font-weight:800;letter-spacing:-.04em;font-size:18px}.brand span{color:var(--walnut)}
+.meta,.eyebrow,.index,.caption,.tag{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+main{max-width:1560px;margin:auto}.wrap{width:min(1220px,86vw);margin:0 auto}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(64px,10vw,138px);line-height:.88;letter-spacing:-.08em;margin:18px 0 26px;font-weight:800}
+h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-.055em;margin:12px 0 20px;max-width:960px}
+h3{font-size:clamp(19px,2vw,22px);line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+p{font-size:15px;line-height:1.75;color:#62665e;max-width:74ch;margin:0 0 14px}
+.lead{font-size:clamp(18px,1.8vw,23px);line-height:1.5;letter-spacing:-.02em;color:#50554e;max-width:750px}
+.hero{padding:78px 0 62px}.hero-top{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:end;margin-top:22px}
+.hero-note{font:11px/1.7 var(--mono);color:var(--muted);max-width:280px;margin-top:22px}
+.hero-caption{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid var(--line);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+section{padding:86px 0;border-top:1px solid var(--line)}
+.section-head{display:block;margin-bottom:36px;max-width:980px}
+.section-head .index{display:block;color:var(--walnut);margin-bottom:10px}
+.section-head h2{margin:0 0 19px}.section-head p{margin:0 0 12px;max-width:78ch}.section-head p:last-child{margin-bottom:0}
+.ph{min-height:300px;background:#e9e7df;border:1px solid #deddd3;position:relative;display:grid;place-items:center;overflow:hidden}
+.ph:before,.ph:after{content:"";position:absolute;border:1px solid rgba(108,74,53,.16);border-radius:50%;aspect-ratio:1;pointer-events:none}
+.ph:before{width:58%}.ph:after{width:38%}
+.ph.large{min-height:470px}.ph.tall{min-height:400px}.ph.compact{min-height:225px}
+.ph.dark{background:#252822;border-color:#252822}.ph.dark:before,.ph.dark:after{border-color:rgba(229,221,205,.22)}
+.ph-content{position:relative;z-index:1;max-width:520px;text-align:center;padding:26px}
+.ph-content strong{display:block;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--walnut);margin-bottom:10px}
+.ph-content span{display:block;color:#6b6d64;font-size:13px;line-height:1.55}
+.ph.dark .ph-content strong{color:#d7c3aa}.ph.dark .ph-content span{color:#d2d0c6}
+.caption{display:flex;justify-content:space-between;gap:15px;padding:10px 0 0;font-size:9px}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.callout{font-size:clamp(25px,3.2vw,40px);letter-spacing:-.05em;line-height:1.14;max-width:780px;margin:0 0 20px}
+.note{border-top:1px solid var(--line);padding:17px 0;margin-top:28px;display:grid;grid-template-columns:155px 1fr;gap:22px}
+.note strong{font-size:16px}.note p{margin:0}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
+.info{background:var(--white);padding:20px}.info b{font-size:17px;display:block}.info span{font:10px var(--mono);color:var(--walnut);text-transform:uppercase}
+.info small{display:block;font-size:12px;color:#6b6b62;margin-top:8px;line-height:1.55}
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.method,.component{border-top:1px solid var(--line);padding-top:16px}
+.method .tag,.component .tag{color:var(--walnut)}
+.method h3,.component h3{margin:14px 0 8px}.method p,.component p{font-size:14px}
+.layers{border-top:1px solid var(--line)}
+.layer{display:grid;grid-template-columns:150px 1fr;gap:22px;padding:17px 0;border-bottom:1px solid var(--line)}
+.layer .num{font:10px var(--mono);color:var(--walnut);text-transform:uppercase}
+.layer h3{margin:0 0 6px}.layer p{font-size:14px;margin:0}
+.material-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.material-card{min-height:125px;padding:17px;display:flex;flex-direction:column;justify-content:space-between;background:#dfd5c9}
+.material-card:nth-child(2){background:#e8e7df}.material-card:nth-child(3){background:#6d4d39;color:#fff}
+.material-card strong{font-size:18px;letter-spacing:-.03em}.material-card span{font:10px var(--mono);text-transform:uppercase;opacity:.8}
+footer{padding:48px 7vw 64px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:25px;color:var(--muted);font:10px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:760px){
+ header{padding:0 6vw}.meta{display:none}.wrap{width:88vw}.hero{padding-top:52px}
+ .hero-grid,.split{grid-template-columns:1fr;gap:22px}
+ .ph.large{min-height:340px}.ph.tall{min-height:300px}
+ section{padding:65px 0}.grid-two,.grid-three,.method-grid{grid-template-columns:1fr}
+ .info-grid,.material-strip{grid-template-columns:1fr}.note,.layer{grid-template-columns:1fr;gap:7px}
+ footer{flex-direction:column}
+}
+
+:root{--paper:#f5f4f0;--white:#fbfaf7;--ink:#20211f;--muted:#777873;--line:#dcdad4;--walnut:#68452f;--mono:"Courier New",monospace;--sans:Inter,"Helvetica Neue",Arial,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:136px}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);letter-spacing:-.012em}
+.site-header{height:72px;padding:0 6vw;display:flex;gap:24px;align-items:center;position:sticky;top:0;background:rgba(247,246,242,.96);z-index:50;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.brand{font-size:17px;white-space:nowrap;color:var(--ink)}.brand span{color:var(--walnut)}
+.site-header .meta{margin:auto;font-size:9px;letter-spacing:.12em}.site-header .meta i{font-style:normal;margin:0 12px;color:#b1afa7}
+.header-link{font:9px var(--mono);letter-spacing:.1em;color:var(--muted);white-space:nowrap}.header-link:hover{color:var(--walnut)}
+.chapter-nav{height:52px;display:flex;align-items:center;gap:5px;padding:0 6vw;position:sticky;top:72px;z-index:45;background:rgba(247,246,242,.96);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.chapter-nav::-webkit-scrollbar{display:none}.chapter-nav .nav-label{font:9px var(--mono);letter-spacing:.12em;color:#898a83;white-space:nowrap;margin-right:12px}
+.chapter-nav a{font:9px var(--mono);letter-spacing:.045em;color:#777970;padding:9px 10px;white-space:nowrap;transition:.2s}
+.chapter-nav a:hover{color:var(--ink);background:#ebe8e1}.chapter-nav a.active{background:var(--walnut);color:#fff;border-radius:2px}
+.reading-progress{position:fixed;z-index:100;left:0;top:0;height:3px;width:0;background:var(--walnut)}
+main{max-width:none}.wrap{width:min(1440px,88vw);margin:0 auto}
+.hero{width:100%;padding:0}.hero-image{width:100%;height:clamp(420px,56vw,720px);background:#050505;display:grid;place-items:center;position:relative;overflow:hidden}
+.hero-image h1{color:#f7f6f2;font-size:clamp(54px,7vw,104px);font-weight:750;line-height:.9;letter-spacing:-.075em;margin:0;text-align:center}
+.hero-copy{width:min(1440px,88vw);margin:0 auto;padding:54px 0 64px}
+.hero-intro{display:grid;grid-template-columns:.65fr 1.35fr;gap:5vw;align-items:start}.hero-intro .eyebrow{color:var(--walnut);padding-top:7px}
+.hero-intro .lead{max-width:850px;font-size:clamp(20px,2vw,27px);line-height:1.48;color:#343631;margin:0}
+.hero-note{grid-column:2;max-width:620px;font:11px/1.8 var(--mono);color:var(--muted);margin:18px 0 0}
+.project-meta{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.project-meta>div{padding:17px 20px 18px 0}.project-meta>div+div{border-left:1px solid var(--line);padding-left:24px}
+.project-meta span{display:block;font:9px var(--mono);letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
+.project-meta strong{font-size:14px;font-weight:550;letter-spacing:-.02em}
+section{padding:104px 0;border-top:1px solid var(--line);scroll-margin-top:140px}
+.section-head{max-width:1000px;margin-bottom:42px}.section-head .index{color:var(--walnut);font-size:10px;letter-spacing:.12em}
+h2{font-size:clamp(36px,4.4vw,60px);line-height:1.02;letter-spacing:-.065em;font-weight:650}
+h3{font-weight:620}p{color:#62645e;line-height:1.8}
+.ph{background:#e9e7e1;border:1px solid #dfddd5}.ph:before,.ph:after{border-color:rgba(104,69,47,.12)}
+.ph-content{max-width:540px}.ph-content strong{color:var(--walnut)}
+.caption{font-size:9px;letter-spacing:.09em;color:#777970}.note{border-top:1px solid var(--line)}
+.info,.material-card{border-radius:0}.material-card{background:#e5ded4}.material-card:nth-child(2){background:#e9e8e1}.material-card:nth-child(3){background:#684a36}
+footer{background:#20211f;color:#d3d1ca;border:0;padding:38px 6vw}
+.back-top{position:fixed;right:24px;bottom:24px;z-index:35;width:42px;height:42px;border:1px solid #c9c4ba;background:rgba(247,246,242,.95);color:var(--ink);font:16px var(--sans);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.back-top.visible{opacity:1;pointer-events:auto;transform:none}
+.reveal-ready .reveal-item{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+.reveal-ready .reveal-item.in-view{opacity:1;transform:none}
+@media(max-width:900px){.site-header{padding:0 5vw}.site-header .meta{display:none}.chapter-nav{padding:0 5vw}.hero-image{height:58vw;min-height:340px}.hero-copy{width:90vw;padding:38px 0 48px}.hero-intro{grid-template-columns:1fr;gap:18px}.hero-note{grid-column:1;margin-top:0}.project-meta{margin-top:34px}section{padding:78px 0}}
+@media(max-width:620px){.site-header{height:64px}.chapter-nav{top:64px;height:48px}html{scroll-padding-top:120px}.header-link{font-size:8px}.hero-image{height:66vh;min-height:360px;max-height:580px}.hero-image h1{font-size:clamp(48px,14vw,76px)}.project-meta{grid-template-columns:1fr}.project-meta>div{padding:14px 0}.project-meta>div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}section{padding:64px 0}.wrap{width:88vw}.back-top{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+
+
+/* Unified portfolio system — shared across all project pages */
+:root{
+  --paper:#f5f4f0;--white:#fbfaf7;--surface:#fbfaf7;--ink:#20211f;--muted:#777873;
+  --line:#dcdad4;--portfolio-accent:#684a36;--portfolio-dark:#20211f;
+  --sans:Inter,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --page:min(1240px,88vw);--header:66px;
+  --brown:var(--portfolio-accent);--walnut:var(--portfolio-accent);--green:var(--portfolio-accent);
+  --purple:var(--portfolio-accent);--purple-deep:var(--portfolio-dark);--purple-soft:#eeeae4;
+  --dark:var(--portfolio-dark);--deep:var(--portfolio-dark);
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 58px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:none;width:100%;margin:0 auto}
+.wrap{width:var(--page);max-width:1240px;margin:0 auto}
+h2{font-size:clamp(34px,4.2vw,58px);line-height:1.04;letter-spacing:-.065em;font-weight:650;color:var(--ink)}
+h3{font-size:clamp(19px,1.8vw,22px);line-height:1.22;letter-spacing:-.04em;font-weight:650;color:var(--ink)}
+p{font-size:14px;line-height:1.8;color:#62645e}
+.eyebrow,.index,.caption,.tag,.spec-label,.meta-label{font:9px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.site-header{height:var(--header);padding:0 6vw;display:flex;align-items:center;justify-content:space-between;gap:24px;position:sticky;top:0;background:rgba(245,244,240,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:100}
+.brand{font-size:16px;font-weight:800;letter-spacing:-.05em;white-space:nowrap;color:var(--ink);text-decoration:none}
+.brand span{color:var(--portfolio-accent)}
+.header-meta{display:flex;align-items:center;gap:18px;color:var(--muted);font:9px var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.header-link{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;text-decoration:none}
+.header-link:hover{color:var(--portfolio-accent)}
+.chapter-bar{position:sticky;top:var(--header);z-index:90;background:rgba(245,244,240,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.chapter-bar::-webkit-scrollbar{display:none}
+.chapter-inner{width:var(--page);max-width:1240px;margin:auto;display:flex;align-items:center;gap:14px;min-height:50px;white-space:nowrap}
+.chapter-label{flex:0 0 auto;font:9px var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.chapter-links{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px 0;min-width:0;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.chapter-links::-webkit-scrollbar{display:none}
+.chapter-links a{flex:0 0 auto;padding:8px 10px;border:1px solid transparent;border-radius:2px;font:9px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#81817b;text-decoration:none;transition:background .2s,color .2s}
+.chapter-links a:hover{color:var(--portfolio-accent);background:#eeeae4}
+.chapter-links a.active{color:#fff;background:var(--portfolio-accent);border-color:var(--portfolio-accent)}
+.landing-stage{width:100%;height:100svh;min-height:520px;background:#050505;color:#f7f6f2;display:grid;place-items:center;overflow:hidden;position:relative}
+.landing-title{color:#f7f6f2;font-family:var(--sans);font-size:clamp(40px,5vw,68px);font-weight:700;line-height:1;letter-spacing:-.065em;text-align:center;margin:0;padding:20px}
+.project-summary{background:var(--paper);padding:48px 0 56px;border-bottom:1px solid var(--line)}
+.summary-wrap{width:var(--page);max-width:1240px;margin:0 auto}
+.summary-overview{display:grid;grid-template-columns:.68fr 1.32fr;gap:6vw;align-items:start;padding-bottom:34px;border-bottom:1px solid var(--line)}
+.summary-kicker{padding-top:7px;color:var(--portfolio-accent);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.summary-description{max-width:850px;margin:0 0 16px;color:#343531;font-size:clamp(19px,1.9vw,25px);line-height:1.5;letter-spacing:-.03em}
+.summary-note{max-width:650px;margin:0;padding-left:14px;border-left:2px solid var(--portfolio-accent);color:var(--muted);font:10px/1.8 var(--mono)}
+.summary-facts{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:0}
+.summary-fact{padding:17px 20px 6px 0;border-right:1px solid var(--line)}
+.summary-fact+.summary-fact{padding-left:22px}
+.summary-fact:last-child{border-right:0}
+.summary-fact span{display:block;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.summary-fact strong{font-size:13px;line-height:1.5;font-weight:600;color:var(--ink)}
+section{padding:88px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--header) + 58px)}
+.section-head{display:block;max-width:1000px;margin-bottom:40px}
+.section-head .index{display:block;color:var(--portfolio-accent);padding:0;margin-bottom:12px;white-space:normal}
+.section-head h2{margin:0 0 18px;max-width:960px}
+.section-head p{max-width:82ch;margin:0 0 12px}.section-head p:last-child{margin-bottom:0}
+.ph,.placeholder{background:#eeece6;border-color:#dfddd5}
+.ph::before,.ph::after,.placeholder::before,.placeholder::after{border-color:rgba(104,74,54,.13)}
+.ph.dark,.placeholder.dark,.dark-band{background:#242421;border-color:#242421}
+.ph.dark .ph-content strong,.placeholder.dark .placeholder-content strong{color:#d6c1aa}
+.ph.dark .ph-content span,.placeholder.dark .placeholder-content span{color:#d0cec7}
+.stat strong,.data b{color:var(--portfolio-accent)}
+.method .tag,.component .tag,.feature .tag,.sequence-item .n,.layer .num,.info span{color:var(--portfolio-accent)}
+.note{border-color:var(--line)}
+footer{background:#20211f;color:#d3d1ca;border:0;padding:34px 6vw 40px;display:flex;justify-content:space-between;gap:25px;font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.read-progress{position:fixed;z-index:120;left:0;top:0;height:3px;width:0;background:var(--portfolio-accent);pointer-events:none}
+.back-top{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border:1px solid #c9c4ba;background:rgba(251,250,247,.96);color:var(--portfolio-accent);display:grid;place-items:center;z-index:110;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;cursor:pointer}
+.back-top.visible{opacity:1;pointer-events:auto;transform:none}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}.reveal.in-view{opacity:1;transform:none}
+.skip-link{position:fixed;top:8px;left:8px;z-index:200;transform:translateY(-150%);background:#20211f;color:#fff;padding:10px 14px}.skip-link:focus{transform:translateY(0)}
+/* Alert feedback retains its semantic amber and red levels; the former purple base is removed. */
+.alert-level{background:#eeece6;border-top-color:var(--portfolio-accent)}
+.alert-level:nth-child(4){border-color:#b17d2c;background:#f4ecd9}
+.alert-level:nth-child(5),.alert-level:nth-child(6){background:#f1e5e1;border-color:#bb6655}
+.alert-level b{color:var(--portfolio-accent)}
+@media(max-width:900px){.chapter-inner{gap:10px}.chapter-label{display:none}}
+@media(max-width:760px){
+ :root{--page:88vw}
+ .site-header{padding:0 6vw}.header-meta{display:none}.header-link{font-size:8px}
+ .chapter-inner{width:94vw;min-height:48px}.chapter-links a{padding:8px 9px;font-size:8px}
+ .landing-stage{min-height:520px;height:100svh}.landing-title{font-size:clamp(38px,10vw,58px)}
+ .project-summary{padding:34px 0 42px}.summary-overview{grid-template-columns:1fr;gap:16px;padding-bottom:26px}
+ .summary-facts{grid-template-columns:1fr}.summary-fact,.summary-fact+.summary-fact{padding:14px 0;border-right:0;border-bottom:1px solid var(--line)}
+ .summary-fact:last-child{border-bottom:0}.wrap{width:88vw}
+ section{padding:65px 0}.note{grid-template-columns:1fr;gap:8px}footer{flex-direction:column;padding:28px 6vw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+
+.chapter-links:focus-visible{outline:2px solid var(--portfolio-accent);outline-offset:-2px}
+.chapter-links a:focus-visible{outline:2px solid var(--portfolio-accent);outline-offset:2px}
+
+</style>
+<link rel="stylesheet" href="project-case.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to case study</a>
+<div class="read-progress" id="readProgress" aria-hidden="true"></div>
+<div class="landing-stage neutral-hero" id="top"><img class="landing-image" src="assets/vivus/image-1.png" alt="VIVUS anemone-inspired sculptural sofa"><h1 class="landing-title">VIVUS</h1></div>
+<header class="site-header">
+  <a class="brand" href="#top"><span>VIVUS</span> / SOFA</a>
+  <div class="header-meta">ANEMONE-INSPIRED FURNITURE / PRODUCT DESIGN</div>
+  <div class="header-actions">
+    <a class="header-link" href="index.html">Home</a>
+    <a class="header-link" href="design-yard.html">Design Yard</a>
+  </div>
+</header>
+<nav class="chapter-bar" aria-label="Case study chapters">
+  <div class="chapter-inner"><span class="chapter-label">On this page</span><div class="chapter-links" id="chapterLinks"></div></div>
+</nav>
+<section class="project-summary" aria-label="Project introduction">
+  <div class="summary-wrap">
+    <div class="summary-overview">
+      <div class="summary-kicker">FURNITURE DESIGN / CONCEPT DEVELOPMENT</div>
+      <div>
+        <p class="summary-description">A sofa inspired by the living structure of underwater anemones. Its repeated, padded ribs are designed to compress and slowly recover, giving the act of sitting a more tactile relationship with the furniture.</p>
+        <p class="summary-note">A sculptural seating concept that translates the protective, responsive form of a sea anemone into an upholstered furniture piece.</p>
+      </div>
+    </div>
+    <div class="summary-facts"><div class="summary-fact"><span>PROJECT</span><strong>VIVUS / Anemone-inspired sofa</strong></div><div class="summary-fact"><span>FOCUS</span><strong>Responsive seating · Sculptural form</strong></div><div class="summary-fact"><span>DISCIPLINE</span><strong>Furniture design · Concept development</strong></div></div>
+  </div>
+</section>
+<main id="main-content">
+<section id="concept-origin"><div class="wrap">
+ <div class="section-head"><span class="index">01 / Concept origin</span><h2>A place that feels protected, not simply occupied.</h2>
+  <p>The concept begins with a small underwater relationship: a clownfish resting among the soft tentacles of a sea anemone. The world outside may be open and unpredictable, but within the anemone the fish finds a close, protective environment. That contrast became the emotional starting point for the sofa.</p>
+  <p>Rather than copying the anemone as a literal form, VIVUS translates its protective structure into a piece of furniture. The repeated, rounded elements create an embracing perimeter around the seat, turning a natural shelter into a place to pause, settle and feel held.</p>
+ </div>
+ <div class="split">
+  <div class="case-media"><img src="assets/vivus/image-2.png" alt="Clownfish nestled among sea anemone tentacles" loading="lazy"></div>
+  <div>
+   <div class="callout">Wild on the outside. A soft refuge on the inside.</div>
+   <p>The anemone is both a visual reference and a behavioural one. Its tentacles form a soft boundary, responding to movement while creating a sheltered interior. This idea guided the overall direction: the sofa should appear sculptural from the outside, but feel welcoming and supportive when approached.</p>
+   <p>The project frames this as an "underwater embrace" translated into furniture—not just a place to sit, but a form that communicates comfort through its structure.</p>
+  </div>
+ </div>
+ <div class="caption"><span>Natural reference</span><span>Protection / Softness / Enclosure</span></div>
+</div></section>
+
+<section id="design-translation"><div class="wrap">
+ <div class="section-head"><span class="index">02 / Design translation</span><h2>From anemone tentacles to a continuous field of ribs.</h2>
+  <p>The sofa's defining feature is its repeated rib structure. Rounded vertical forms rise around the back and sides, then continue into the seat, creating one continuous surface language. Their close spacing gives the sofa its dense, organic outline; the change in height and direction allows the form to curve around the sitter rather than read as a conventional rectangular frame.</p>
+  <p>The ribs are intended to do more than create a recognisable silhouette. The concept describes them as responsive elements that compress under contact and slowly return to shape, making the furniture's surface feel alive to the person using it.</p>
+ </div>
+ <div class="case-media"><img src="assets/vivus/image-3.png" alt="VIVUS sofa continuous vertical rib structure" loading="lazy"></div>
+ <div class="caption"><span>Form translation</span><span>Anemone structure / Repeated ribs</span></div>
+ <div class="grid-two" style="margin-top:24px">
+  <div><div class="case-media"><img src="assets/vivus/image-4.png" alt="VIVUS front elevation and rib symmetry" loading="lazy"></div><div class="caption"><span>Front view</span><span>Proportion and rhythm</span></div></div>
+  <div><div class="case-media"><img src="assets/vivus/image-5.png" alt="VIVUS side and end profile" loading="lazy"></div><div class="caption"><span>Side / End view</span><span>Enclosure and profile</span></div></div>
+ </div>
+</div></section>
+
+<section id="form-proportion"><div class="wrap">
+ <div class="section-head"><span class="index">03 / Form and proportion</span><h2>A continuous silhouette built from individual elements.</h2>
+  <p>Although the surface reads as a single sculptural wave, the form is constructed from many individual rib cores arranged along the sofa's frame. Their repetition establishes the visual rhythm, while their changing height and curvature create the rising back and enclosing sides.</p>
+  <p>The concept views show the sofa from several angles, revealing how the rib pattern wraps around the seating area and how the upholstery softens the transitions between each element. A low, linear plinth anchors the otherwise soft and organic upper structure.</p>
+ </div>
+ <div class="case-media"><img src="assets/vivus/image-6.png" alt="Multiple-view VIVUS form study board" loading="lazy"></div>
+ <div class="caption"><span>Front / Three-quarter / Side / Elevated</span><span>Form study</span></div>
+ <div class="note"><strong>Reading the form</strong><p>The sofa is defined by the contrast between the softness and repetition of the upholstered ribs and the simple, grounded timber base. Keep this relationship visible in the main views rather than cropping the base out of every image.</p></div>
+</div></section>
+
+<section id="responsive-seating"><div class="wrap">
+ <div class="section-head"><span class="index">04 / Responsive seating idea</span><h2>The surface is designed to respond to the person sitting on it.</h2>
+  <p>The project describes VIVUS's ribs as compressing under pressure and slowly reforming after the load is released. This gives the concept its sense of responsiveness: the repeated elements are not only a decorative skin, but the central expression of how the sofa is intended to behave.</p>
+  <p>The experience is presented as a conversation between the sitter and the furniture. Contact changes the profile momentarily; recovery restores the sculptural outline. The supplied presentation communicates this as a design intention, rather than documenting measured compression or recovery tests.</p>
+ </div>
+ <div class="split">
+  <div class="case-media"><img src="assets/vivus/image-7.png" alt="Compression and recovery interaction study on VIVUS ribs" loading="lazy"></div>
+  <div>
+   <div class="component"><span class="tag">01 / Contact</span><h3>The ribs respond to pressure.</h3><p>The padded elements are intended to compress where the sitter makes contact, allowing the surface to adapt locally rather than behaving as one rigid shell.</p></div>
+   <div class="component" style="margin-top:22px"><span class="tag">02 / Release</span><h3>The form gradually returns.</h3><p>Once pressure is removed, the concept describes the ribs slowly reforming, restoring the repeated anemone-like profile.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="final-visualisation"><div class="wrap">
+ <div class="section-head"><span class="index">05 / In-use Context &amp; Final Visualization</span><h2>A sculptural form in context, from quiet presence to responsive motion.</h2></div>
+ <div class="case-media"><img src="assets/vivus/image-8.png" alt="VIVUS sofa placed within a contemporary living environment" loading="lazy"></div>
+ <div class="case-video-wrap">
+  <video controls playsinline preload="metadata" aria-label="VIVUS sofa final visualization video">
+   <source src="assets/vivus/video.mp4" type="video/mp4">
+   Your browser does not support the video tag.
+  </video>
+ </div>
+</div></section>
+</main>
+<footer class="case-prev-next-footer" aria-label="Project navigation"><div class="footer-nav-grid"><a class="footer-nav-card footer-nav-prev" href="Strikefly_ChapterNav_Updated.html"><span class="footer-nav-label">← Previous Project</span><span class="footer-nav-title">Strikefly</span></a><a class="footer-nav-card footer-nav-next" href="Inside_the_Bus_Ergonomics_Case_Study.html"><span class="footer-nav-label">Next Project →</span><span class="footer-nav-title">Inside the Bus</span></a></div></footer>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+<script>
+(() => {
+  const sections = [...document.querySelectorAll('main > section')];
+  const linksRoot = document.getElementById('chapterLinks');
+  const progress = document.getElementById('readProgress');
+  const backTop = document.getElementById('backTop');
+  const labels = sections.map((section, index) => {
+    if (!section.id) section.id = `chapter-${index + 1}`;
+    const indexText = section.querySelector('.index')?.textContent || '';
+    return indexText.replace(/^\s*\d+\s*\/\s*/, '').trim() || `Chapter ${index + 1}`;
+  });
+  sections.forEach((section, index) => {
+    const link = document.createElement('a');
+    link.href = `#${section.id}`;
+    link.textContent = `${String(index + 1).padStart(2, '0')} ${labels[index]}`;
+    linksRoot.appendChild(link);
+  });
+  const links = [...linksRoot.querySelectorAll('a')];
+  linksRoot.setAttribute('tabindex', '0');
+  linksRoot.setAttribute('aria-label', 'Case study sections. Use the mouse wheel here to scroll horizontally.');
+  const chapterBar = document.querySelector('.chapter-bar');
+  if (chapterBar) {
+    chapterBar.addEventListener('wheel', event => {
+      const maxScroll = linksRoot.scrollWidth - linksRoot.clientWidth;
+      if (maxScroll <= 0) return;
+      const verticalIntent = Math.abs(event.deltaY) > Math.abs(event.deltaX);
+      if (!verticalIntent) return; // Preserve native horizontal trackpad scrolling.
+      const canMove = event.deltaY > 0
+        ? linksRoot.scrollLeft < maxScroll - 1
+        : linksRoot.scrollLeft > 1;
+      if (!canMove) return; // At either end, allow the page itself to continue scrolling.
+      event.preventDefault();
+      linksRoot.scrollLeft += event.deltaY;
+    }, { passive: false });
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0}%`;
+    backTop.classList.toggle('visible', window.scrollY > window.innerHeight + 150);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const active = links.find(link => link.hash === `#${entry.target.id}`);
+        links.forEach(link => {
+          const isActive = link === active;
+          link.classList.toggle('active', isActive);
+          if (isActive) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        if (active) {
+          const container = linksRoot;
+          const itemRect = active.getBoundingClientRect();
+          const containerRect = container.getBoundingClientRect();
+          const isClipped = itemRect.left < containerRect.left + 2 || itemRect.right > containerRect.right - 2;
+          if (isClipped) {
+            const targetLeft = container.scrollLeft +
+              (itemRect.left - containerRect.left) -
+              (container.clientWidth - itemRect.width) / 2;
+            container.scrollTo({ left: targetLeft, behavior: reducedMotion ? 'auto' : 'smooth' });
+          }
+        }
+      });
+    }, { rootMargin: '-22% 0px -65% 0px', threshold: 0 });
+    sections.forEach(section => spy.observe(section));
+    if (!reducedMotion) {
+      const reveal = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in-view');
+          reveal.unobserve(entry.target);
+        });
+      }, { threshold: .08, rootMargin: '0px 0px -30px 0px' });
+      document.querySelectorAll('main section .section-head, main section .ph, main section .placeholder, main section .note, main section .stat-grid, main section .data-grid, main section .sequence, main section .alert-scale, main section .palette, main section .grid-two, main section .grid-three, main section .method-grid, main section .challenge-grid, main section .layers, main section .material-strip, main section table').forEach(el => {
+        el.classList.add('reveal');
+        reveal.observe(el);
+      });
+    }
+  }
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }));
+})();
+</script>
+</body></html>

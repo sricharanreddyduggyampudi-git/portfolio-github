@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="theme-color" content="#F1F1F1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yāyāvara — Furniture System</title>
+<style>
+:root{--paper:#f2f1eb;--ink:#20251f;--muted:#6f756c;--line:#d5d8ce;--green:#526b55;--blue:#788fb9;--serif:Georgia,serif;--sans:Arial,Helvetica,sans-serif;--mono:"Courier New",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;position:sticky;top:0;background:rgba(242,241,235,.94);backdrop-filter:blur(10px);z-index:10}
+.brand{font-weight:800;letter-spacing:-.04em;font-size:18px}.brand span{color:var(--green)}.meta{font:11px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+main{max-width:1500px;margin:auto}.wrap{width:min(1220px,86vw);margin:0 auto}.eyebrow{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(64px,9.5vw,132px);line-height:.9;letter-spacing:-.075em;margin:20px 0 26px;font-weight:800}
+h2{font-size:clamp(34px,4.4vw,54px);line-height:1.04;letter-spacing:-.055em;margin:13px 0 20px;max-width:900px}
+h3{font-size:clamp(19px,2vw,22px);line-height:1.18;letter-spacing:-.035em;margin-bottom:9px}
+p{font-size:16px;color:#626a60;max-width:72ch;line-height:1.72;margin-bottom:14px}
+.lead{font-size:clamp(18px,1.8vw,23px);line-height:1.5;letter-spacing:-.02em;color:#4e584d;max-width:760px}
+.hero{padding:82px 0 60px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:end}.hero-note{font:12px var(--mono);color:var(--muted);max-width:220px;line-height:1.7}.hero-image{margin-top:45px;position:relative;background:#7189b4;overflow:hidden;min-height:440px}.hero-image img{width:100%;height:clamp(340px,54vw,700px);object-fit:cover;display:block}.hero-caption{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font:11px var(--mono);text-transform:uppercase;color:var(--muted)}
+section{padding:88px 0;border-top:1px solid var(--line)}
+.section-head{display:block;margin-bottom:38px;max-width:980px}
+.section-no{font:11px var(--mono);color:var(--green);letter-spacing:.13em;text-transform:uppercase;display:block;margin-bottom:10px}
+.section-head h2{margin:0 0 20px}
+.section-head p{margin:0 0 12px;max-width:76ch}
+.section-head>div:nth-child(2){margin-top:0}
+.section-head>div:nth-child(2) p:last-child{margin-bottom:0}.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center} .visual{background:#e3e6dc;overflow:hidden;position:relative}
+.visual img{width:100%;height:auto;display:block}
+.image-prompt{position:absolute;left:12px;bottom:12px;max-width:min(390px,calc(100% - 24px));padding:8px 11px;background:rgba(242,241,235,.94);color:#566052;border:1px solid rgba(213,216,206,.95);font:10px/1.45 var(--mono);letter-spacing:.045em;text-transform:uppercase;box-shadow:0 2px 12px rgba(25,35,25,.06)}
+.image-prompt strong{color:var(--green);font-weight:700}
+.hero-image{position:relative}
+.hero-image .image-prompt{left:18px;bottom:18px}
+.final-visual{position:relative}
+.final-visual .image-prompt{left:calc(3vw + 14px);bottom:calc(3vw + 14px)}.visual img.cover{width:100%;height:100%;min-height:300px;object-fit:cover}.visual.tall img{aspect-ratio:4/5;object-fit:cover}.visual.wide img{aspect-ratio:16/9;object-fit:cover}
+.callout{font-size:clamp(25px,3.2vw,40px);letter-spacing:-.05em;line-height:1.14;max-width:780px;margin:0 0 22px}.small-note{font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:42px}.stat{background:var(--paper);padding:24px}.stat strong{font-size:28px;letter-spacing:-.05em;display:block}.stat span{font:11px var(--mono);color:var(--muted);text-transform:uppercase}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:14px}.board .visual{min-height:220px}.board .wide{grid-column:1/-1}
+.note{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:150px 1fr;gap:20px}.note .tag{font:11px var(--mono);color:var(--green);text-transform:uppercase;letter-spacing:.08em}.note p{margin:0;max-width:75ch}
+.directions{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.direction{border-top:1px solid var(--line);padding:18px 0}.direction .num{font:11px var(--mono);color:var(--green)}.direction h3{margin:14px 0 8px}.direction p{font-size:15px;line-height:1.65}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.product{background:#e7e9e0}.product img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}.product-copy{padding:22px 24px 26px}.product-copy p{font-size:15px;line-height:1.65;margin:0}
+.material-band{background:#e5e8df;padding:38px;display:grid;grid-template-columns:.7fr 1.3fr;gap:4vw;align-items:center}.material-swatch{height:210px;background:linear-gradient(135deg,#875b3f,#bd8a5b 48%,#7a4d34);position:relative}.material-swatch:after{content:"PLYWOOD";position:absolute;bottom:15px;left:16px;color:#fff;font:11px var(--mono);letter-spacing:.12em}
+.final-visual{background:#748db9;padding:3vw}.final-visual img{width:100%;display:block}
+footer{padding:60px 7vw 80px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:30px;color:var(--muted);font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:760px){header{padding:0 6vw}.meta{display:none}.wrap{width:88vw}.hero{padding-top:55px}.hero-grid,.split,.material-band{grid-template-columns:1fr;gap:24px}.hero-image{margin-top:24px;min-height:260px}.hero-image img{height:360px}section{padding:70px 0}.directions,.product-grid,.stats{grid-template-columns:1fr}.board{grid-template-columns:1fr}.board .wide{grid-column:auto}.note{grid-template-columns:1fr;gap:6px}.material-band{padding:22px}.material-swatch{height:140px}footer{flex-direction:column}.image-prompt{font-size:9px;left:8px;bottom:8px;max-width:calc(100% - 16px)}.hero-image .image-prompt{left:10px;bottom:10px}}
+</style>
+<style>
+:root{
+  --paper:#f5f4f0;--surface:#fbfaf7;--ink:#20211f;--muted:#777873;
+  --line:#dcdad4;--accent:#68452f;--accent-soft:#e8e1d9;
+  --mono:"Courier New",monospace;--sans:Inter,"Helvetica Neue",Arial,sans-serif;
+  --header:72px;--page:min(1240px,88vw);--ease:cubic-bezier(.2,.75,.25,1)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 62px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.58;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:#d6c5b4;color:var(--ink)}
+.landing-stage{
+  width:100%;height:100svh;min-height:480px;max-height:1000px;
+  position:relative;display:grid;place-items:center;overflow:hidden;
+  background:#050505;color:#f7f6f2
+}
+.landing-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.landing-stage::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.08);pointer-events:none}
+.landing-title{
+  position:relative;z-index:2;margin:0;padding:20px;
+  color:#f7f6f2;font-size:clamp(38px,5.2vw,76px);line-height:1;
+  letter-spacing:-.065em;font-weight:750;text-align:center;white-space:nowrap
+}
+.read-progress{position:fixed;inset:0 auto auto 0;width:0;height:3px;background:var(--accent);z-index:150}
+.site-header{
+  height:var(--header);padding:0 6vw;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  position:sticky;top:0;background:rgba(245,244,240,.96);backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:100
+}
+.brand{font-size:17px;font-weight:800;letter-spacing:-.055em;white-space:nowrap;color:var(--ink)}
+.brand span{color:var(--accent)}
+.header-meta{display:flex;align-items:center;gap:22px;color:var(--muted);font:9px var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.header-action{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.header-action:hover{color:var(--accent)}
+.chapter-bar{
+  position:sticky;top:var(--header);z-index:90;background:rgba(245,244,240,.97);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line);overflow:hidden
+}
+.chapter-inner{
+  width:min(1430px,92vw);margin:auto;display:flex;align-items:center;gap:5px;
+  min-height:52px;white-space:nowrap;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth
+}
+.chapter-inner::-webkit-scrollbar{display:none}
+.chapter-label{flex:0 0 auto;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 12px 0 0}
+.chapter-link{
+  flex:0 0 auto;padding:9px 10px;border:1px solid transparent;border-radius:2px;
+  color:#777873;font:9px var(--mono);letter-spacing:.04em;text-transform:uppercase;
+  transition:background .2s,color .2s,border-color .2s
+}
+.chapter-link:hover{color:var(--accent);background:var(--accent-soft)}
+.chapter-link.active{color:#fff;background:var(--accent);border-color:var(--accent)}
+.chapter-inner:focus-visible,.chapter-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:none}
+.wrap{width:var(--page);margin:0 auto}
+.project-intro{width:min(1240px,88vw);margin:0 auto;padding:52px 0 58px}
+.project-intro-grid{display:grid;grid-template-columns:.65fr 1.35fr;gap:5vw;align-items:start}
+.project-eyebrow{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-top:8px}
+.project-description{max-width:860px;font-size:clamp(19px,1.9vw,26px);line-height:1.5;letter-spacing:-.03em;color:#343631;margin:0}
+.project-note{max-width:650px;margin:18px 0 0;color:var(--muted);font:10px/1.8 var(--mono)}
+.project-meta{display:grid;grid-template-columns:repeat(3,1fr);margin-top:42px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.project-meta-item{padding:16px 20px 17px 0}
+.project-meta-item+.project-meta-item{border-left:1px solid var(--line);padding-left:22px}
+.project-meta-item span{display:block;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.project-meta-item strong{font-size:14px;font-weight:550;letter-spacing:-.02em}
+section{padding:96px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--header) + 64px)}
+h1,h2,h3,p{margin-top:0}
+h2{font-size:clamp(36px,4.4vw,60px);line-height:1.02;letter-spacing:-.065em;font-weight:650;margin:10px 0 20px;max-width:1000px}
+h3{font-size:clamp(18px,1.8vw,22px);line-height:1.22;letter-spacing:-.04em;font-weight:650;margin:0 0 9px}
+p{font-size:14px;line-height:1.8;color:#62645e;max-width:78ch;margin:0 0 14px}
+.lead{font-size:clamp(18px,1.7vw,23px);line-height:1.5;letter-spacing:-.025em;color:#444640}
+.eyebrow,.section-no,.index,.caption,.tag,.small-note{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.section-no,.index{display:block;color:var(--accent);margin-bottom:10px}
+.section-head{display:block;margin-bottom:38px;max-width:1000px}
+.section-head h2{margin:0 0 18px}
+.section-head p{margin:0 0 12px;max-width:82ch}
+.section-head p:last-child{margin-bottom:0}
+.caption,.hero-caption{display:flex;justify-content:space-between;gap:15px;padding:11px 0 0;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#777873}
+.hero-caption{border-bottom:1px solid var(--line);padding:12px 0}
+.visual,.placeholder,.ph{background:#e9e7e1;border:1px solid #dfddd5;position:relative;overflow:hidden}
+.visual::before,.placeholder::before,.ph::before,.visual::after,.placeholder::after,.ph::after{
+  content:"";position:absolute;pointer-events:none;border:1px solid rgba(104,69,47,.12);border-radius:50%;aspect-ratio:1
+}
+.visual::before,.placeholder::before,.ph::before{width:58%}
+.visual::after,.placeholder::after,.ph::after{width:38%}
+.visual img{width:100%;height:auto;display:block;position:relative;z-index:1}
+.visual img.cover{width:100%;height:100%;min-height:300px;object-fit:cover}
+.visual.tall img{aspect-ratio:4/5;object-fit:cover}
+.visual.wide img{aspect-ratio:16/9;object-fit:cover}
+.image-prompt{position:absolute;left:12px;bottom:12px;max-width:min(390px,calc(100% - 24px));padding:8px 11px;background:rgba(245,244,240,.95);color:#655b52;border:1px solid rgba(220,218,212,.95);font:9px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;box-shadow:0 2px 12px rgba(25,25,20,.06);z-index:2}
+.image-prompt strong{color:var(--accent)}
+.placeholder{min-height:300px;display:grid;place-items:center}
+.placeholder.large{min-height:480px}.placeholder.tall{min-height:410px}.placeholder.compact{min-height:230px}.placeholder.wide{min-height:360px}
+.placeholder.dark{background:#292722;border-color:#292722}
+.placeholder-content{position:relative;z-index:1;max-width:520px;text-align:center;padding:28px}
+.placeholder-content strong,.ph-content strong{display:block;font:10px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.placeholder-content span,.ph-content span{display:block;color:#77736d;font-size:12px;line-height:1.65}
+.placeholder.dark .placeholder-content strong{color:#e5d8c9}.placeholder.dark .placeholder-content span{color:#cbc5bc}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.grid-two,.board,.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid-three,.directions,.method-grid,.challenge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.callout{font-size:clamp(25px,3.1vw,42px);letter-spacing:-.06em;line-height:1.1;max-width:780px;margin:0 0 22px;font-weight:600}
+.note{border-top:1px solid var(--line);padding:17px 0;margin-top:30px;display:grid;grid-template-columns:155px minmax(0,1fr);gap:22px}
+.note strong,.note .tag{font-size:14px;color:var(--accent)}.note p{margin:0;max-width:82ch}
+.stats,.stat-grid,.data-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:34px 0}
+.stat,.data{background:var(--surface);padding:22px 23px;min-height:105px}
+.stat strong,.data b{font-size:30px;line-height:1;letter-spacing:-.07em;display:block;color:var(--ink)}
+.stat span,.data span{display:block;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.data small{display:block;font-size:12px;color:#696a65;margin-top:8px;line-height:1.55}
+.directions .direction,.method,.component,.challenge{border-top:1px solid var(--line);padding:17px 0}
+.direction .num,.challenge .num{font:10px var(--mono);color:var(--accent)}
+.direction h3,.method h3,.component h3,.challenge h3{margin:13px 0 8px}
+.direction p,.method p,.component p,.challenge p{font-size:13px}
+.method .tag,.component .tag{color:var(--accent)}
+.parameter-list,.specs{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.parameter-list span,.specs span{border:1px solid #d2c9bf;padding:9px 12px;font:9px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:#65584c}
+table{width:100%;border-collapse:collapse;margin-top:24px;background:var(--surface);font-size:13px}
+th,td{border:1px solid var(--line);padding:14px 13px;text-align:left;vertical-align:top}
+th{background:#e9e3dc;color:#574333;font:9px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+td{color:#625d57;line-height:1.5}
+.material-band{background:#e8e5de;padding:38px;display:grid;grid-template-columns:.7fr 1.3fr;gap:4vw;align-items:center}
+.material-swatch{height:210px;background:linear-gradient(135deg,#875b3f,#bd8a5b 48%,#7a4d34);position:relative}
+.final-visual{position:relative;background:#e8e5de;padding:3vw}
+.final-visual img{width:100%;display:block;position:relative;z-index:1}
+.product{background:#ebe9e3;position:relative;overflow:hidden}
+.product img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.product-copy{padding:22px 24px 26px}
+.product-copy p{font-size:14px;line-height:1.65;margin:0}
+footer{padding:36px 6vw 42px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:25px;background:#20211f;color:#d3d1ca;font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.back-top{position:fixed;right:24px;bottom:24px;z-index:110;width:42px;height:42px;border:1px solid #c9c4ba;background:rgba(245,244,240,.96);color:var(--ink);font:18px var(--sans);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.back-top.visible{opacity:1;pointer-events:auto;transform:none}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.reveal.in-view{opacity:1;transform:none}
+@media(max-width:900px){:root{--page:90vw}.header-meta{display:none}.project-intro-grid{grid-template-columns:1fr;gap:18px}.project-eyebrow{padding:0}.project-note{margin-top:14px}}
+@media(max-width:760px){
+  :root{--header:64px;--page:88vw}
+  .landing-stage{min-height:420px}
+  .landing-title{font-size:clamp(38px,9vw,62px)}
+  .site-header{padding:0 6vw}.header-action{font-size:8px}
+  .chapter-bar{top:var(--header)}.chapter-inner{width:94vw;min-height:48px}.chapter-label{display:none}
+  .chapter-link{font-size:8px;padding:9px 9px}
+  .project-intro{width:88vw;padding:36px 0 42px}
+  .project-meta{grid-template-columns:1fr;margin-top:30px}
+  .project-meta-item,.project-meta-item+.project-meta-item{padding:13px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .project-meta-item:last-child{border-bottom:0}
+  section{padding:66px 0}
+  .split,.grid-two,.board,.product-grid,.grid-three,.directions,.method-grid,.challenge-grid,.material-band{grid-template-columns:1fr;gap:18px}
+  .stats,.stat-grid,.data-grid{grid-template-columns:1fr 1fr}
+  .note{grid-template-columns:1fr;gap:8px}
+  .material-band{padding:22px}.material-swatch{height:140px}
+  .placeholder.large{min-height:350px}.placeholder.tall{min-height:300px}.placeholder.wide{min-height:280px}
+  footer{flex-direction:column;padding:28px 6vw}
+}
+@media(max-width:420px){.stats,.stat-grid,.data-grid{grid-template-columns:1fr}.header-action{display:none}.back-top{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+<link rel="stylesheet" href="project-case.css">
+</head>
+<body>
+<div class="read-progress" id="readProgress"></div>
+<div class="landing-stage" id="top">
+  <img class="landing-image" src="assets/yayavara/image-1.png" alt="Yāyāvara flat-pack furniture system">
+  <h1 class="landing-title">Yāyāvara</h1>
+</div>
+<header class="site-header">
+  <a class="brand" href="#top"><span>Yāyāvara</span> / FURNITURE SYSTEM</a>
+  <div class="header-meta">PORTABLE · FLAT-PACK · MODULAR</div>
+  <div class="header-actions">
+    <a class="header-action" href="index.html">Home</a>
+    <a class="header-action" href="design-yard.html">Design Yard</a>
+  </div>
+</header>
+<nav class="chapter-bar" aria-label="Case study sections">
+  <div class="chapter-inner" id="chapterInner">
+    <span class="chapter-label">ON THIS PAGE</span>
+  </div>
+</nav>
+<main id="top">
+<section class="project-intro" aria-label="Project introduction">
+  <div class="project-intro-grid">
+    <div class="project-eyebrow">Furniture design / Product system</div>
+    <div>
+      <p class="project-description">A flat-pack furniture system developed for working professionals who move between residences, but still need familiar essentials for work, rest and everyday living.</p>
+      <p class="project-note">Developed from an earlier exploration into portable furniture, this project turns the initial brief into a coordinated, dismantlable furniture kit.</p>
+    </div>
+  </div>
+  <div class="project-meta">
+    <div class="project-meta-item"><span>PROJECT</span><strong>Yāyāvara / Furniture System</strong></div>
+    <div class="project-meta-item"><span>FOCUS</span><strong>Portable · Flat-pack · Modular essentials</strong></div>
+    <div class="project-meta-item"><span>DISCIPLINE</span><strong>Furniture design · Product system</strong></div>
+  </div>
+</section>
+<section><div class="wrap">
+ <div class="section-head"><div><div class="section-no">01 / THE BRIEF</div><h2>Furniture that moves with its owner.</h2></div><div><p class="lead">The starting brief was to design portable furniture for working professionals who move between residences. The challenge was not simply to make furniture lighter; it was to reconsider how essential pieces could be assembled, moved and set up again as living arrangements changed.</p><p>The initial research considered single-occupancy PGs, shared accommodation, furnished apartments and premium shared spaces. These settings called for different furniture combinations, but the same practical concerns kept surfacing: cost, space, durability and the effort involved in moving larger pieces. The brief therefore shifted towards furniture that could be packed down and reassembled, rather than treated as a permanent fixture of one room.</p></div></div>
+ <div class="stats"><div class="stat"><strong>Portable</strong><span>Designed around relocation</span></div><div class="stat"><strong>Affordable</strong><span>Accessible furniture essentials</span></div><div class="stat"><strong>Flat-pack</strong><span>Compact to transport and store</span></div></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><div><div class="section-no">02 / OVERVIEW</div><h2>A kit, not a collection of separate purchases.</h2></div><div><p>Yāyāvara brings four everyday essentials into one coordinated system: a bed, a chair, a table and modular storage. Instead of treating each piece as a separate product, the design uses a shared construction logic so the furniture can be dismantled, packed and assembled again when its owner relocates.</p><p>Plywood panels and interlocking slot joints form the basis of the system. The connection is intended to hold the components in position during use while allowing the furniture to be separated without a collection of loose fasteners.</p></div></div>
+ <div class="visual wide"><img src="assets/yayavara/image-2.png" alt="Yāyāvara furniture system overview"></div>
+ <div class="hero-caption"><span>System overview</span><span>Four essential furniture types</span></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><div><div class="section-no">03 / RESEARCH & UNDERSTANDING</div><h2>Understanding temporary living.</h2></div><div><p>Research began by comparing the furniture needs of different living arrangements. Single PG rooms, fully furnished apartments, shared PGs and premium shared spaces were reviewed against their typical furniture, materials and priorities. This helped distinguish what was essential for an individual living independently from what was provided in a more fully equipped or shared environment.</p><p>Existing multifunctional products and rental-furniture categories were then examined to understand the solutions already available. The review covered compact storage, convertible desks and storage seating, alongside rental categories for residential, office and institutional use. The opportunity was to bring portability and straightforward assembly into a set of essential furniture pieces without losing everyday usability.</p></div></div>
+ <div class="board">
+  <div class="visual"><img src="assets/yayavara/image-3.png" alt="Living space and furniture research"></div>
+  <div class="visual"><img src="assets/yayavara/image-4.png" alt="Existing multifunctional furniture references"></div>
+  <div class="visual wide"><img src="assets/yayavara/image-5.png" alt="Target demographic analysis"></div>
+ </div>
+ <div class="hero-caption"><span>Living-space comparison / Market references / Target user</span><span>Initial research</span></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><div><div class="section-no">04 / RESEARCH FINDINGS</div><h2>From scattered preferences to a clear set of priorities.</h2></div><div><p>The research lists were compared to identify the requirements that appeared consistently across user preferences and rental-furniture offerings. The resulting parameters were clear: good quality, affordability, easy assembly, an appropriate aesthetic, low weight and durability. These became the criteria for judging the design directions that followed.</p><p>This synthesis narrowed the original, broad brief into a more focused design challenge: develop an affordable flat-pack kit of essential furniture for working professionals who relocate frequently.</p></div></div>
+ <div class="board">
+  <div class="visual"><img src="assets/yayavara/image-6.png" alt="Research preference findings"></div>
+  <div class="visual"><img src="assets/yayavara/image-7.png" alt="Features across rental furniture categories"></div>
+  <div class="visual wide"><img src="assets/yayavara/image-8.png" alt="Final design parameters"></div>
+ </div>
+ <div class="hero-caption"><span>Preference mapping / Rental feature review / Final parameters</span><span>Research synthesis</span></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><div><div class="section-no">05 / DESIGN DIRECTIONS</div><h2>Three ways to make furniture more adaptable.</h2></div><div><p>With the design parameters established, three possible directions were explored. Each approached adaptability differently, from a coordinated set of dismantlable pieces to furniture that changed function or could be stacked when not in use.</p></div></div>
+ <div class="directions">
+  <div class="direction"><div class="num">DIRECTION 01</div><h3>Flat-pack furniture set</h3><p>A coordinated set of essential pieces—bed, table, chair and storage—designed for straightforward assembly and transport.</p></div>
+  <div class="direction"><div class="num">DIRECTION 02</div><h3>Modular furniture</h3><p>A versatile piece that could transform to support different activities such as sleeping, eating, resting and working.</p></div>
+  <div class="direction"><div class="num">DIRECTION 03</div><h3>Stackable multifunctional furniture</h3><p>A stackable solution intended to adapt across activities while reducing the footprint when not in use.</p></div>
+ </div>
+ <div class="visual wide" style="margin-top:34px"><img src="assets/yayavara/image-9.png" alt="Design directions"></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><div><div class="section-no">06 / IDEATION & DEVELOPMENT</div><h2>Working through the form, one piece at a time.</h2></div><div><p>The ideation moved across the bed, chair, table and storage, testing different proportions, structural arrangements and ways of breaking each product into manageable parts. Early sketches explored both individual furniture forms and how the pieces might work together as a set. As the flat-pack direction took shape, attention moved from form alone to the relationship between the panels: how they could locate, support one another and separate again for transport.</p><p>Dimensioned drawings and CAD studies helped translate the sketch explorations into defined components. They were used to examine proportions, panel positions and the geometry of the connections. The joint became a central design consideration: it had to guide the panels into position, provide a secure connection and remain accessible when the furniture was dismantled.</p></div></div>
+ <div class="board">
+  <div class="visual"><img src="assets/yayavara/image-10.png" alt="Early furniture ideation sketches"></div>
+  <div class="visual"><img src="assets/yayavara/image-11.png" alt="Furniture concept sketch explorations"></div>
+  <div class="visual wide"><img src="assets/yayavara/image-12.png" alt="Dimensioned furniture concepts"></div>
+  <div class="visual"><img src="assets/yayavara/image-13.png" alt="Table and storage concept development"></div>
+  <div class="visual"><img src="assets/yayavara/image-14.png" alt="Furniture form iterations"></div>
+ </div>
+ <div class="hero-caption"><span>Sketch exploration / Proportion studies / Dimensioned concepts</span><span>Design development</span></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><div><div class="section-no">07 / JOINERY & CONSTRUCTION</div><h2>The connection is part of the design.</h2></div><div><p>The system is based on a zero-hardware, slot-joint construction. Shaped slots and interlocking profiles allow the panels to locate directly into one another, reducing the need for separate fasteners. This makes the assembly logic part of the furniture itself and supports the project's central requirement: the pieces should come apart cleanly when it is time to move.</p><p>The joint was developed through section views and CAD detail studies. These drawings examine how the panels overlap, where the slot captures the adjoining component and how the connection sits within the furniture surface once assembled.</p></div></div>
+ <div class="split"><div class="visual"><img src="assets/yayavara/image-15.png" alt="Slot joint detail exploration"></div><div><div class="eyebrow">Slot-joint construction</div><div class="callout">A furniture system designed to come apart without becoming complicated.</div><p>The connection detail is central to the product's portability. It replaces a hardware-heavy assembly with a repeatable panel-to-panel joint. The intended result is a system that can be assembled and dismantled with minimal effort.</p></div></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><div><div class="section-no">08 / MATERIAL</div><h2>Plywood as the shared material language.</h2></div><div><p>Plywood is used across the furniture system, allowing the bed, chair, table and storage to share a consistent material language. Its sheet format also aligns with the flat-pack construction: the furniture can be broken down into panels and arranged together for transport. The supplied project material identifies plywood as the selected material; further claims about grade, thickness or finish should be added only when those specifications are confirmed.</p><p>Material selection and finish can be expanded with physical samples and close-up photographs once those project images are added.</p></div></div>
+ <div class="material-band"><div class="material-swatch"></div><div><div class="eyebrow">Selected material</div><h3>Plywood</h3><p>Used across the bed, chair, table and storage components. Its panel-based construction works with the slot-joint system and allows the pieces to be arranged for compact packing.</p></div></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><div><div class="section-no">09 / THE FURNITURE SYSTEM</div><h2>Four essentials. One assembly language.</h2></div><div><p>Each piece supports a different everyday activity, but all follow the same construction principle. The bed provides a sleeping platform; the chair and table form a compact workspace; and the storage can be configured as one vertical unit or separated into two smaller racks.</p></div></div>
+ <div class="product-grid">
+  <article class="product"><img src="assets/yayavara/image-16.png" alt="Yāyāvara bed design"><div class="product-copy"><div class="eyebrow">01 / Bed</div><h3>A stable base for rest.</h3><p>The bed frame uses slot-jointed panels to create a stable foundation for a single occupant. Its panel-based construction is intended to make assembly and dismantling straightforward.</p></div></article>
+  <article class="product"><img src="assets/yayavara/image-17.png" alt="Yāyāvara chair and table"><div class="product-copy"><div class="eyebrow">02 / Chair + table</div><h3>A compact work corner.</h3><p>The chair and table form a small workspace for everyday tasks. Both pieces use the same hardware-free slot-joint approach so they can be set up or dismantled when needed.</p></div></article>
+  <article class="product"><img src="assets/yayavara/image-18.png" alt="Yāyāvara modular storage"><div class="product-copy"><div class="eyebrow">03 / Storage</div><h3>Storage that can change its footprint.</h3><p>The storage system can be assembled as one vertical unit or separated into two smaller racks. This allows the arrangement to respond to the available room and the user's storage needs.</p></div></article>
+  <article class="product"><img src="assets/yayavara/image-19.png" alt="Flat pack storage configurations"><div class="product-copy"><div class="eyebrow">04 / Flat-pack configuration</div><h3>Designed to nest and travel.</h3><p>The components are arranged as a compact set of panels for transport and storage, reducing the volume occupied when the furniture is dismantled.</p></div></article>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><div><div class="section-no">10 / ASSEMBLY & USE</div><h2>From packed panels to a lived-in space.</h2></div><div><p>Yāyāvara is designed to shift between two conditions: a set of separated panels for transport, and a working arrangement of furniture once the user has settled in. The slot joints are intended to make that transition direct, without relying on a separate hardware kit.</p><p>Additional step-by-step assembly photographs and usage images can be added here when supplied.</p></div></div>
+ <div class="split"><div class="visual"><img src="assets/yayavara/image-20.png" alt="Nested flat-pack component layout"></div><div><div class="eyebrow">Flat-pack layout</div><div class="callout">The furniture occupies less space when it is between homes.</div><p>The panel layout shows how the components can be organised together for transport. The same parts are then separated and connected to form the individual furniture pieces.</p></div></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><div><div class="section-no">11 / IN CONTEXT</div><h2>A small set of essentials, arranged as a home.</h2></div><div><p>The room visualisations bring the pieces together in a compact living arrangement. The bed, work surface and storage establish distinct zones for rest, work and organisation while keeping the furniture visually consistent as one system.</p></div></div>
+ <div class="visual wide"><img src="assets/yayavara/image-21.png" alt="Yāyāvara furniture in a room setting"></div>
+ <div class="hero-caption"><span>Contextual visualisation</span><span>Bedroom / Work / Storage</span></div>
+ <div class="case-video-wrap" style="margin-top:28px">
+  <video controls playsinline preload="metadata" aria-label="Yāyāvara furniture assembly and context video">
+   <source src="assets/yayavara/video-22.mp4" type="video/mp4">
+   Your browser does not support the video tag.
+  </video>
+ </div>
+ <div class="hero-caption"><span>System demonstration</span><span>Assembly &amp; spatial arrangement</span></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><div><div class="section-no">12 / FINAL VISUALS</div><h2>Yāyāvara, resolved as a system.</h2></div><div><p>The final views present Yāyāvara as a connected furniture system rather than a collection of unrelated objects. The individual pieces share a material and construction language, while their dismantlable format responds to the original brief of frequent relocation. Additional product photographs, joint close-ups and assembly footage can strengthen this final presentation when supplied.</p></div></div>
+ <div class="final-visual"><img src="assets/yayavara/image-23.png" alt="Yāyāvara final furniture system"></div>
+ <div class="hero-caption"><span>Yāyāvara</span><span>Furniture system</span></div>
+</div></section>
+
+</main>
+<footer class="case-prev-next-footer" aria-label="Project navigation"><div class="footer-nav-grid"><a class="footer-nav-card footer-nav-prev" href="Vrsa_Unified_Portfolio_UI.html"><span class="footer-nav-label">← Previous Project</span><span class="footer-nav-title">Vrṣa — Micromobility</span></a><a class="footer-nav-card footer-nav-next" href="Strikefly_ChapterNav_Updated.html"><span class="footer-nav-label">Next Project →</span><span class="footer-nav-title">Strikefly</span></a></div></footer>
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+(() => {
+  const sections = [...document.querySelectorAll('main > section:not(.project-intro)')];
+  const linksRoot = document.getElementById('chapterInner');
+  const progress = document.getElementById('readProgress');
+  const backTop = document.getElementById('backTop');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  sections.forEach((section, index) => {
+    section.id = `chapter-${index + 1}`;
+    const indexLabel = section.querySelector('.section-no, .index');
+    const heading = section.querySelector('h2, h3');
+    let sectionName = indexLabel ? indexLabel.textContent.replace(/^\s*\d+\s*\/\s*/, '').trim() : '';
+    if (!sectionName && heading) sectionName = heading.textContent.trim();
+    sectionName = sectionName.replace(/\\s+/g, ' ').slice(0, 22);
+    const number = String(index + 1).padStart(2, '0');
+    const link = document.createElement('a');
+    link.className = 'chapter-link';
+    link.href = `#${section.id}`;
+    link.textContent = `${number} ${sectionName || 'SECTION'}`;
+    linksRoot.appendChild(link);
+  });
+
+  const links = [...linksRoot.querySelectorAll('.chapter-link')];
+
+  // A vertical mouse wheel over the chapter strip scrolls the chapter list sideways.
+  linksRoot.addEventListener('wheel', event => {
+    const maxScroll = linksRoot.scrollWidth - linksRoot.clientWidth;
+    if (maxScroll <= 0) return;
+    const verticalIntent = Math.abs(event.deltaY) > Math.abs(event.deltaX);
+    if (!verticalIntent) return;
+    const canMove = event.deltaY > 0
+      ? linksRoot.scrollLeft < maxScroll - 1
+      : linksRoot.scrollLeft > 1;
+    if (!canMove) return; // At either end, normal page scrolling continues.
+    event.preventDefault();
+    linksRoot.scrollLeft += event.deltaY;
+  }, { passive: false });
+
+  linksRoot.setAttribute('tabindex', '0');
+  linksRoot.setAttribute('aria-label', 'Case study sections. Use the mouse wheel here to scroll horizontally.');
+
+  const keepActiveInView = active => {
+    const itemRect = active.getBoundingClientRect();
+    const containerRect = linksRoot.getBoundingClientRect();
+    const clipped = itemRect.left < containerRect.left + 2 || itemRect.right > containerRect.right - 2;
+    if (!clipped) return;
+    const target = linksRoot.scrollLeft + (itemRect.left - containerRect.left)
+      - (linksRoot.clientWidth - itemRect.width) / 2;
+    linksRoot.scrollTo({ left: target, behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+
+  const updateProgress = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${max > 0 ? window.scrollY / max * 100 : 0}%`;
+    backTop.classList.toggle('visible', window.scrollY > 500);
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  if ('IntersectionObserver' in window) {
+    const activeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const index = sections.indexOf(entry.target);
+        links.forEach((link, i) => link.classList.toggle('active', i === index));
+        if (links[index]) keepActiveInView(links[index]);
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    sections.forEach(section => activeObserver.observe(section));
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: .08 });
+    document.querySelectorAll(
+      'main > section:not(.project-intro) .section-head,' +
+      'main > section:not(.project-intro) .visual,' +
+      'main > section:not(.project-intro) .placeholder,' +
+      'main > section:not(.project-intro) .split,' +
+      'main > section:not(.project-intro) .stats,' +
+      'main > section:not(.project-intro) .stat-grid,' +
+      'main > section:not(.project-intro) .data-grid,' +
+      'main > section:not(.project-intro) .note,' +
+      'main > section:not(.project-intro) .board,' +
+      'main > section:not(.project-intro) .directions,' +
+      'main > section:not(.project-intro) .product-grid,' +
+      'main > section:not(.project-intro) .material-band'
+    ).forEach(element => {
+      element.classList.add('reveal');
+      revealObserver.observe(element);
+    });
+  }
+
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+})();
+</script>
+</body>
+</html>

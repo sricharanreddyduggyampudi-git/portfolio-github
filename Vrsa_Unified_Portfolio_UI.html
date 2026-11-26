@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F1F1F1">
+<title>Vrṣa — Campus Micromobility System</title>
+<style>
+:root{
+ --paper:#f2f1eb;--white:#fbfbf7;--ink:#20251f;--muted:#6f756c;
+ --line:#d5d8ce;--green:#526b55;--soft:#e5e9e0;--dark:#202720;
+ --blue:#758fb8;--mono:"Courier New",monospace;--sans:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;position:sticky;top:0;background:rgba(242,241,235,.95);backdrop-filter:blur(10px);z-index:20}
+.brand{font-weight:800;letter-spacing:-.04em;font-size:18px}.brand span{color:var(--green)}
+.meta,.eyebrow,.index,.caption,.tag,.spec-label{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.meta{font-size:10px}
+main{max-width:1560px;margin:auto}.wrap{width:min(1220px,86vw);margin:0 auto}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(64px,10vw,138px);line-height:.88;letter-spacing:-.08em;margin:18px 0 26px;font-weight:800}
+h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-.055em;margin:12px 0 20px;max-width:960px}
+h3{font-size:clamp(19px,2vw,22px);line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+p{font-size:15px;line-height:1.75;color:#60685f;max-width:74ch;margin:0 0 14px}
+.lead{font-size:clamp(18px,1.8vw,23px);line-height:1.5;letter-spacing:-.02em;color:#4e584d;max-width:740px}
+.hero{padding:78px 0 62px}
+.hero-top{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:end;margin-top:22px}
+.hero-note{font:11px/1.7 var(--mono);color:var(--muted);max-width:260px;margin-top:22px}
+.hero-image{margin-top:42px;position:relative;min-height:440px}
+.hero-caption{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid var(--line);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+section{padding:86px 0;border-top:1px solid var(--line)}
+.section-head{display:block;margin-bottom:36px;max-width:980px}
+.section-head .index{display:block;color:var(--green);margin-bottom:10px}
+.section-head h2{margin:0 0 19px}
+.section-head p{margin:0 0 12px;max-width:78ch}
+.section-head p:last-child{margin-bottom:0}
+.placeholder{min-height:300px;background:#e2e7e2;border:1px solid #d0d9d0;position:relative;display:grid;place-items:center;overflow:hidden}
+.placeholder:before,.placeholder:after{content:"";position:absolute;border:1px solid rgba(82,107,85,.2);border-radius:50%;aspect-ratio:1;pointer-events:none}
+.placeholder:before{width:58%}.placeholder:after{width:38%}
+.placeholder.large{min-height:480px}.placeholder.tall{min-height:410px}.placeholder.compact{min-height:230px}
+.placeholder.dark{background:#26312e;border-color:#26312e}
+.placeholder.dark:before,.placeholder.dark:after{border-color:rgba(194,215,199,.24)}
+.placeholder-content{position:relative;z-index:1;max-width:480px;text-align:center;padding:28px}
+.placeholder-content strong{display:block;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.placeholder-content span{display:block;color:#697468;font-size:13px;line-height:1.55}
+.placeholder.dark .placeholder-content strong{color:#b8cbb9}.placeholder.dark .placeholder-content span{color:#c2cec3}
+.caption{display:flex;justify-content:space-between;gap:15px;padding:10px 0 0;font-size:9px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.callout{font-size:clamp(25px,3.2vw,40px);letter-spacing:-.05em;line-height:1.14;max-width:780px;margin:0 0 20px}
+.note{border-top:1px solid var(--line);padding:17px 0;margin-top:28px;display:grid;grid-template-columns:155px 1fr;gap:22px}
+.note strong{font-size:16px}.note p{margin:0}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:34px 0}
+.stat{background:var(--paper);padding:22px}.stat strong{font-size:26px;letter-spacing:-.05em;display:block}.stat span{display:block;font:10px var(--mono);text-transform:uppercase;color:var(--muted);margin-top:5px}
+.data-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
+.data{background:var(--white);padding:18px}.data b{font-size:25px;letter-spacing:-.05em;display:block}.data span{font:10px var(--mono);color:var(--muted);text-transform:uppercase}
+.data small{display:block;font-size:11px;color:#687066;margin-top:8px;line-height:1.5}
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.method{border-top:1px solid var(--line);padding-top:15px}.method .tag{color:var(--green)}.method h3{margin:14px 0 7px}.method p{font-size:13px}
+.parameter-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.parameter-list span{border:1px solid #cbd2c7;padding:9px 12px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:#566151}
+.challenge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.challenge{border-top:1px solid var(--line);padding:18px 0}
+.challenge .num{font:10px var(--mono);color:var(--green)}
+.challenge h3{margin:14px 0 8px}.challenge p{font-size:14px}
+.sequence{counter-reset:step;border-top:1px solid var(--line)}
+.sequence-item{display:grid;grid-template-columns:45px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.sequence-item .n{font:11px var(--mono);color:var(--green)}
+.sequence-item h3{margin:0 0 5px}.sequence-item p{margin:0;font-size:14px}
+.component{border-top:1px solid var(--line);padding-top:17px}
+.component .tag{color:var(--green)}
+.component h3{margin:14px 0 8px}
+.component p{font-size:14px}
+.specs{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.specs span{border:1px solid var(--line);padding:9px 12px;color:#566151;font:10px var(--mono);text-transform:uppercase}
+.dark-band{background:var(--dark);color:#f7f7f1;padding:78px 0}
+.dark-band h2{color:#f7f7f1}.dark-band p{color:#c4cec2}
+.dark-band .index{color:#b7c9b5}
+footer{padding:48px 7vw 64px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:25px;color:var(--muted);font:10px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:850px){.data-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ header{padding:0 6vw}.meta{display:none}.wrap{width:88vw}.hero{padding-top:52px}
+ .hero-grid,.split{grid-template-columns:1fr;gap:22px}.hero-image{margin-top:24px}
+ .placeholder.large{min-height:340px}.placeholder.tall{min-height:300px}
+ section{padding:65px 0}.grid-two,.grid-three,.challenge-grid,.method-grid{grid-template-columns:1fr}
+ .stat-grid,.data-grid{grid-template-columns:1fr 1fr}.note{grid-template-columns:1fr;gap:7px}
+ footer{flex-direction:column}
+}
+</style>
+<style>
+:root{
+  --paper:#f5f4f0;--surface:#fbfaf7;--ink:#20211f;--muted:#777873;
+  --line:#dcdad4;--accent:#68452f;--accent-soft:#e8e1d9;
+  --mono:"Courier New",monospace;--sans:Inter,"Helvetica Neue",Arial,sans-serif;
+  --header:72px;--page:min(1240px,88vw);--ease:cubic-bezier(.2,.75,.25,1)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 62px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.58;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:#d6c5b4;color:var(--ink)}
+.landing-stage{
+  width:100%;height:100svh;min-height:480px;max-height:1000px;
+  position:relative;display:grid;place-items:center;overflow:hidden;
+  background:#050505;color:#f7f6f2
+}
+.landing-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.landing-stage::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.08);pointer-events:none}
+.landing-title{
+  position:relative;z-index:2;margin:0;padding:20px;
+  color:#f7f6f2;font-size:clamp(38px,5.2vw,76px);line-height:1;
+  letter-spacing:-.065em;font-weight:750;text-align:center;white-space:nowrap
+}
+.read-progress{position:fixed;inset:0 auto auto 0;width:0;height:3px;background:var(--accent);z-index:150}
+.site-header{
+  height:var(--header);padding:0 6vw;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  position:sticky;top:0;background:rgba(245,244,240,.96);backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:100
+}
+.brand{font-size:17px;font-weight:800;letter-spacing:-.055em;white-space:nowrap;color:var(--ink)}
+.brand span{color:var(--accent)}
+.header-meta{display:flex;align-items:center;gap:22px;color:var(--muted);font:9px var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.header-action{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.header-action:hover{color:var(--accent)}
+.chapter-bar{
+  position:sticky;top:var(--header);z-index:90;background:rgba(245,244,240,.97);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line);overflow:hidden
+}
+.chapter-inner{
+  width:min(1430px,92vw);margin:auto;display:flex;align-items:center;gap:5px;
+  min-height:52px;white-space:nowrap;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth
+}
+.chapter-inner::-webkit-scrollbar{display:none}
+.chapter-label{flex:0 0 auto;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 12px 0 0}
+.chapter-link{
+  flex:0 0 auto;padding:9px 10px;border:1px solid transparent;border-radius:2px;
+  color:#777873;font:9px var(--mono);letter-spacing:.04em;text-transform:uppercase;
+  transition:background .2s,color .2s,border-color .2s
+}
+.chapter-link:hover{color:var(--accent);background:var(--accent-soft)}
+.chapter-link.active{color:#fff;background:var(--accent);border-color:var(--accent)}
+.chapter-inner:focus-visible,.chapter-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:none}
+.wrap{width:var(--page);margin:0 auto}
+.project-intro{width:min(1240px,88vw);margin:0 auto;padding:52px 0 58px}
+.project-intro-grid{display:grid;grid-template-columns:.65fr 1.35fr;gap:5vw;align-items:start}
+.project-eyebrow{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-top:8px}
+.project-description{max-width:860px;font-size:clamp(19px,1.9vw,26px);line-height:1.5;letter-spacing:-.03em;color:#343631;margin:0}
+.project-note{max-width:650px;margin:18px 0 0;color:var(--muted);font:10px/1.8 var(--mono)}
+.project-meta{display:grid;grid-template-columns:repeat(3,1fr);margin-top:42px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.project-meta-item{padding:16px 20px 17px 0}
+.project-meta-item+.project-meta-item{border-left:1px solid var(--line);padding-left:22px}
+.project-meta-item span{display:block;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.project-meta-item strong{font-size:14px;font-weight:550;letter-spacing:-.02em}
+section{padding:96px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--header) + 64px)}
+h1,h2,h3,p{margin-top:0}
+h2{font-size:clamp(36px,4.4vw,60px);line-height:1.02;letter-spacing:-.065em;font-weight:650;margin:10px 0 20px;max-width:1000px}
+h3{font-size:clamp(18px,1.8vw,22px);line-height:1.22;letter-spacing:-.04em;font-weight:650;margin:0 0 9px}
+p{font-size:14px;line-height:1.8;color:#62645e;max-width:78ch;margin:0 0 14px}
+.lead{font-size:clamp(18px,1.7vw,23px);line-height:1.5;letter-spacing:-.025em;color:#444640}
+.eyebrow,.section-no,.index,.caption,.tag,.small-note{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.section-no,.index{display:block;color:var(--accent);margin-bottom:10px}
+.section-head{display:block;margin-bottom:38px;max-width:1000px}
+.section-head h2{margin:0 0 18px}
+.section-head p{margin:0 0 12px;max-width:82ch}
+.section-head p:last-child{margin-bottom:0}
+.caption,.hero-caption{display:flex;justify-content:space-between;gap:15px;padding:11px 0 0;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#777873}
+.hero-caption{border-bottom:1px solid var(--line);padding:12px 0}
+.visual,.placeholder,.ph{background:#e9e7e1;border:1px solid #dfddd5;position:relative;overflow:hidden}
+.visual::before,.placeholder::before,.ph::before,.visual::after,.placeholder::after,.ph::after{
+  content:"";position:absolute;pointer-events:none;border:1px solid rgba(104,69,47,.12);border-radius:50%;aspect-ratio:1
+}
+.visual::before,.placeholder::before,.ph::before{width:58%}
+.visual::after,.placeholder::after,.ph::after{width:38%}
+.visual img{width:100%;height:auto;display:block;position:relative;z-index:1}
+.visual img.cover{width:100%;height:100%;min-height:300px;object-fit:cover}
+.visual.tall img{aspect-ratio:4/5;object-fit:cover}
+.visual.wide img{aspect-ratio:16/9;object-fit:cover}
+.image-prompt{position:absolute;left:12px;bottom:12px;max-width:min(390px,calc(100% - 24px));padding:8px 11px;background:rgba(245,244,240,.95);color:#655b52;border:1px solid rgba(220,218,212,.95);font:9px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;box-shadow:0 2px 12px rgba(25,25,20,.06);z-index:2}
+.image-prompt strong{color:var(--accent)}
+.placeholder{min-height:300px;display:grid;place-items:center}
+.placeholder.large{min-height:480px}.placeholder.tall{min-height:410px}.placeholder.compact{min-height:230px}.placeholder.wide{min-height:360px}
+.placeholder.dark{background:#292722;border-color:#292722}
+.placeholder-content{position:relative;z-index:1;max-width:520px;text-align:center;padding:28px}
+.placeholder-content strong,.ph-content strong{display:block;font:10px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.placeholder-content span,.ph-content span{display:block;color:#77736d;font-size:12px;line-height:1.65}
+.placeholder.dark .placeholder-content strong{color:#e5d8c9}.placeholder.dark .placeholder-content span{color:#cbc5bc}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.grid-two,.board,.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid-three,.directions,.method-grid,.challenge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.callout{font-size:clamp(25px,3.1vw,42px);letter-spacing:-.06em;line-height:1.1;max-width:780px;margin:0 0 22px;font-weight:600}
+.note{border-top:1px solid var(--line);padding:17px 0;margin-top:30px;display:grid;grid-template-columns:155px minmax(0,1fr);gap:22px}
+.note strong,.note .tag{font-size:14px;color:var(--accent)}.note p{margin:0;max-width:82ch}
+.stats,.stat-grid,.data-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:34px 0}
+.stat,.data{background:var(--surface);padding:22px 23px;min-height:105px}
+.stat strong,.data b{font-size:30px;line-height:1;letter-spacing:-.07em;display:block;color:var(--ink)}
+.stat span,.data span{display:block;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.data small{display:block;font-size:12px;color:#696a65;margin-top:8px;line-height:1.55}
+.directions .direction,.method,.component,.challenge{border-top:1px solid var(--line);padding:17px 0}
+.direction .num,.challenge .num{font:10px var(--mono);color:var(--accent)}
+.direction h3,.method h3,.component h3,.challenge h3{margin:13px 0 8px}
+.direction p,.method p,.component p,.challenge p{font-size:13px}
+.method .tag,.component .tag{color:var(--accent)}
+.parameter-list,.specs{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.parameter-list span,.specs span{border:1px solid #d2c9bf;padding:9px 12px;font:9px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:#65584c}
+table{width:100%;border-collapse:collapse;margin-top:24px;background:var(--surface);font-size:13px}
+th,td{border:1px solid var(--line);padding:14px 13px;text-align:left;vertical-align:top}
+th{background:#e9e3dc;color:#574333;font:9px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+td{color:#625d57;line-height:1.5}
+.material-band{background:#e8e5de;padding:38px;display:grid;grid-template-columns:.7fr 1.3fr;gap:4vw;align-items:center}
+.material-swatch{height:210px;background:linear-gradient(135deg,#875b3f,#bd8a5b 48%,#7a4d34);position:relative}
+.final-visual{position:relative;background:#e8e5de;padding:3vw}
+.final-visual img{width:100%;display:block;position:relative;z-index:1}
+.product{background:#ebe9e3;position:relative;overflow:hidden}
+.product img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.product-copy{padding:22px 24px 26px}
+.product-copy p{font-size:14px;line-height:1.65;margin:0}
+footer{padding:36px 6vw 42px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:25px;background:#20211f;color:#d3d1ca;font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.back-top{position:fixed;right:24px;bottom:24px;z-index:110;width:42px;height:42px;border:1px solid #c9c4ba;background:rgba(245,244,240,.96);color:var(--ink);font:18px var(--sans);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.back-top.visible{opacity:1;pointer-events:auto;transform:none}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.reveal.in-view{opacity:1;transform:none}
+@media(max-width:900px){:root{--page:90vw}.header-meta{display:none}.project-intro-grid{grid-template-columns:1fr;gap:18px}.project-eyebrow{padding:0}.project-note{margin-top:14px}}
+@media(max-width:760px){
+  :root{--header:64px;--page:88vw}
+  .landing-stage{min-height:420px}
+  .landing-title{font-size:clamp(38px,9vw,62px)}
+  .site-header{padding:0 6vw}.header-action{font-size:8px}
+  .chapter-bar{top:var(--header)}.chapter-inner{width:94vw;min-height:48px}.chapter-label{display:none}
+  .chapter-link{font-size:8px;padding:9px 9px}
+  .project-intro{width:88vw;padding:36px 0 42px}
+  .project-meta{grid-template-columns:1fr;margin-top:30px}
+  .project-meta-item,.project-meta-item+.project-meta-item{padding:13px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .project-meta-item:last-child{border-bottom:0}
+  section{padding:66px 0}
+  .split,.grid-two,.board,.product-grid,.grid-three,.directions,.method-grid,.challenge-grid,.material-band{grid-template-columns:1fr;gap:18px}
+  .stats,.stat-grid,.data-grid{grid-template-columns:1fr 1fr}
+  .note{grid-template-columns:1fr;gap:8px}
+  .material-band{padding:22px}.material-swatch{height:140px}
+  .placeholder.large{min-height:350px}.placeholder.tall{min-height:300px}.placeholder.wide{min-height:280px}
+  footer{flex-direction:column;padding:28px 6vw}
+}
+@media(max-width:420px){.stats,.stat-grid,.data-grid{grid-template-columns:1fr}.header-action{display:none}.back-top{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+<link rel="stylesheet" href="project-case.css">
+</head>
+<body>
+<div class="read-progress" id="readProgress"></div>
+<div class="landing-stage" id="top"><img class="landing-image" src="assets/vras/image-1.png" alt="Vrṣa reverse-trike micromobility vehicle and docking hub"><h1 class="landing-title">Vrṣa</h1></div>
+<header class="site-header">
+  <a class="brand" href="#top"><span>Vrṣa</span> / MICROMOBILITY</a>
+  <div class="header-meta">CAMPUS TRANSIT · VEHICLE + DOCK + GEO-LOCK</div>
+  <div class="header-actions">
+    <a class="header-action" href="index.html">Home</a>
+    <a class="header-action" href="design-yard.html">Design Yard</a>
+  </div>
+</header>
+<nav class="chapter-bar" aria-label="Case study sections">
+  <div class="chapter-inner" id="chapterInner">
+    <span class="chapter-label">ON THIS PAGE</span>
+  </div>
+</nav>
+<main id="top">
+<section class="project-intro" aria-label="Project introduction">
+  <div class="project-intro-grid">
+    <div class="project-eyebrow">Industrial design / Mobility system</div>
+    <div>
+      <p class="project-description">A closed-loop micromobility system that connects a compact reverse-trike vehicle with smart docking hubs and location-aware controls—designed to make short-distance travel across large campuses and commercial spaces more dependable.</p>
+      <p class="project-note">From a campus mobility study to an integrated vehicle, charging and access system.</p>
+    </div>
+  </div>
+  <div class="project-meta">
+    <div class="project-meta-item"><span>PROJECT</span><strong>Vrṣa / Micromobility</strong></div>
+    <div class="project-meta-item"><span>FOCUS</span><strong>Institutional micromobility</strong></div>
+    <div class="project-meta-item"><span>DISCIPLINE</span><strong>Vehicle · Docking hub · Geo-Lock</strong></div>
+  </div>
+</section>
+<section><div class="wrap">
+ <div class="section-head"><span class="index">01 / Brief</span><h2>Closing the last-mile gap inside large campuses.</h2>
+  <p>The project began with a campus mobility brief: develop micromobility solutions for educational institutions that could improve internal transportation and reduce congestion. The early work focused on understanding how people move across large campuses, where existing shuttle or walking options fall short, and what makes a short trip feel difficult rather than convenient.</p>
+  <p>As the project developed, the opportunity became more specific. Instead of treating the vehicle as a standalone product, the direction moved towards a managed mobility service—one that could provide point-to-point movement while keeping vehicle access, parking and charging coordinated.</p>
+ </div>
+ <div class="case-media"><img src="assets/vras/image-2.png" alt="Campus routes from Main Entrance to SportX" loading="lazy"></div>
+ <div class="caption"><span>Initial brief / Campus mobility</span><span>Problem context</span></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><span class="index">02 / Overview</span><h2>More than a vehicle. A connected mobility loop.</h2>
+  <p>Vrṣa is conceived as a commercial-grade reverse-trike micromobility system for large institutional and commercial environments. Its operation depends on three connected elements: a smart vehicle, a docking and charging hub, and Geo-Lock software.</p>
+  <p>The vehicle handles the ride. The hub provides a controlled point for access, parking and charging. Geo-Lock links the ride to its permitted area, helping manage access, speed and the return-to-dock condition. Together, these elements are intended to address not only how a person travels, but also how a shared fleet stays available and organised.</p>
+ </div>
+ <div class="case-media"><img src="assets/vras/image-3.png" alt="Vrṣa connected trike mobility system diagram" loading="lazy"></div>
+ <div class="caption"><span>System overview</span><span>Vehicle / Infrastructure / Software</span></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><span class="index">03 / Research & understanding</span><h2>Understanding the campus as a mobility environment.</h2>
+  <p>The first research phase examined how micromobility is used in institutional settings and what a campus-specific service needs to consider. Secondary research looked at university transport programmes and shared-mobility operators, while primary research compared campus scale, population and the distances people may need to cover between destinations.</p>
+  <p>The study also considered the vehicle and service together: rider confidence, accessibility, fleet availability, charging reliability and maintenance all influence whether a shared mobility system is useful in practice.</p>
+ </div>
+ <div class="grid-two">
+  <div><div class="case-media"><img src="assets/vras/image-4.png" alt="University micromobility benchmarks" loading="lazy"></div><div class="caption"><span>Institutional precedents</span><span>University programmes</span></div></div>
+  <div><div class="case-media"><img src="assets/vras/image-5.png" alt="Global and Indian micromobility operators comparison" loading="lazy"></div><div class="caption"><span>Market landscape</span><span>International / India</span></div></div>
+ </div>
+ <div class="note"><strong>What the comparison established</strong><p>Shared mobility already offers a range of compact vehicles, but an institutional system must also account for where vehicles are stored, how they are charged, who can access them and how the fleet is kept ready for the next rider.</p></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><span class="index">04 / Primary research</span><h2>Comparing campus size with the distances people actually travel.</h2>
+  <p>Four institutional settings were compared in the original study: Woxsen University, GITAM University, IBS and IIT Hyderabad. The comparison recorded approximate campus area, population and the longest distance travelled within each campus. These references helped frame how differently a mobility service might need to operate depending on the scale and density of the institution.</p>
+ </div>
+ <div class="case-media"><img src="assets/vras/image-6.png" alt="Campus area, population and travel distance comparison" loading="lazy"></div>
+ <div class="caption"><span>Campus study</span><span>Area / Population / Travel distance</span></div>
+ <div class="data-grid">
+  <div class="data"><span>Woxsen University</span><b>100 acres</b><small>Population recorded: 6,000<br>Longest distance: 1.5 km</small></div>
+  <div class="data"><span>GITAM University</span><b>17–20 acres</b><small>Population recorded: 10,000<br>Longest distance: 1 km</small></div>
+  <div class="data"><span>IBS University</span><b>98 acres</b><small>Population recorded: 9,000–13,000<br>Longest distance: approx. 2.5 km</small></div>
+  <div class="data"><span>IIT Hyderabad</span><b>500+ acres</b><small>Population recorded: 3,000–4,000<br>Longest distance: 1.5–2 km</small></div>
+ </div>
+ <p style="font-size:11px;margin-top:12px">Figures are transcribed from the original project research document and should be treated as the study's recorded estimates, not independently verified campus statistics.</p>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><span class="index">05 / Research synthesis</span><h2>The challenge extended beyond travel time.</h2>
+  <p>The combined research pointed to a set of connected pain points across campus travel and shared-fleet management. Riders needed a vehicle that felt stable and straightforward to use, while campus operations needed predictable docking, dependable charging and clear spatial control.</p>
+  <p>The six findings below summarize the core rider and operational challenges identified during the campus study without relying on unsupported numerical estimates.</p>
+ </div>
+ <div class="grid-three">
+  <div class="component"><span class="tag">Rider experience</span><h3>Transit anxiety</h3><p>Uncertainty about reaching a distant class or meeting on time, alongside the fatigue and discomfort associated with walking across sprawling campuses.</p></div>
+  <div class="component"><span class="tag">Vehicle confidence</span><h3>Stability and access</h3><p>The design needed to support intuitive, solo riding with an upright posture and a more reassuring sense of stability than a conventional narrow scooter.</p></div>
+  <div class="component"><span class="tag">Fleet operations</span><h3>Availability and upkeep</h3><p>Scattered vehicles, unreliable charging connections and recurring maintenance reduce the usefulness of a shared fleet, even when vehicles are present on site.</p></div>
+ </div>
+ <div class="data-grid">
+  <div class="data"><b>1–2.5 km</b><span>Intra-campus trip distances</span><small>Recorded distances between main entrances, hostels, academic blocks and sports complexes make walking time-consuming.</small></div>
+  <div class="data"><b>Schedule stress</b><span>On-time arrival pressure</span><small>Students and staff moving between consecutive classes or meetings need predictable point-to-point transit.</small></div>
+  <div class="data"><b>3-wheel stance</b><span>Rider stability need</span><small>A reverse-trike geometry addresses discomfort and balance concerns reported with narrow two-wheel kick scooters.</small></div>
+  <div class="data"><b>Fixed hubs</b><span>Structured fleet availability</span><small>Dock-based parking keeps vehicles organised at high-demand campus nodes rather than scattered across walkways.</small></div>
+  <div class="data"><b>Contact charge</b><span>Reduced cable wear</span><small>Dock-integrated contact charging avoids loose external cables that often require frequent repair in shared fleets.</small></div>
+  <div class="data"><b>Geo-Lock</b><span>Zone &amp; speed control</span><small>Location-aware speed moderation and return-to-dock rules support safer shared operation in pedestrian-heavy areas.</small></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><span class="index">06 / Design requirements</span><h2>Translate the pain points into a system brief.</h2>
+  <p>The research established requirements at both the rider and fleet level. For the rider, the vehicle needed to feel intuitive, support short solo journeys and allow an upright riding position. For the operator, the system needed secure access, dependable charging and a clear way to manage where vehicles could travel and park.</p>
+ </div>
+ <div class="method-grid">
+  <div class="method"><span class="tag">01 / Riding</span><h3>Intuitive, stable movement</h3><p>A straightforward riding experience for short campus journeys, with a standing or semi-standing posture and a more stable vehicle configuration.</p></div>
+  <div class="method"><span class="tag">02 / Utility</span><h3>Carry the everyday load</h3><p>A dedicated baggage compartment and a compact format suited to individual travel across an institutional site.</p></div>
+  <div class="method"><span class="tag">03 / Operations</span><h3>Make the fleet dependable</h3><p>Battery-powered operation, clear docking, accessible charging and location-based controls to support fleet readiness.</p></div>
+ </div>
+ <div class="parameter-list"><span>Easy access</span><span>Stable riding</span><span>Geo-fencing</span><span>Easy charging</span><span>Swappable battery</span><span>Guaranteed uptime — design goal</span><span>Weather protection</span><span>Baggage space</span></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><span class="index">07 / Ideation & concept exploration</span><h2>Exploring how a compact vehicle could feel more secure and purposeful.</h2>
+  <p>Early ideation moved through a wide range of micromobility formats, from scooter-like platforms to more enclosed and supported configurations. The sketches tested handlebar positions, rider posture, baggage placement, wheel arrangement and the relationship between the standing deck and the body structure.</p>
+  <p>As the concepts developed, the direction became more focused around three recurring requirements: a minimal and easy-to-use form, a standing or semi-standing riding position, and a defined space for carrying belongings.</p>
+ </div>
+ <div class="grid-two">
+  <div><div class="case-media"><img src="assets/vras/image-7.png" alt="Early micromobility ideation sketches" loading="lazy"></div><div class="caption"><span>Early form exploration</span><span>Concept range</span></div></div>
+  <div><div class="case-media"><img src="assets/vras/image-8.png" alt="Refined concept development sketches" loading="lazy"></div><div class="caption"><span>Refining the vehicle</span><span>Functional parameters</span></div></div>
+ </div>
+ <div class="case-media"><img src="assets/vras/image-9.png" alt="Final ideation and reverse-trike selection board" loading="lazy"></div>
+ <div class="caption"><span>Final ideation</span><span>Selected direction</span></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><span class="index">08 / Form development</span><h2>From a sketch direction to a defined vehicle architecture.</h2>
+  <p>The selected direction developed into a compact, commercial-grade reverse-trike vehicle. The form exploration considered the relationship between the rider platform, steering column, battery enclosure, baggage volume and wheel placement. The final system was intended for repeated institutional use rather than occasional personal recreation.</p>
+  <p>Digital and visual development then helped communicate the vehicle's proportions, component placement and overall character. These images should show the progression from the chosen sketch to the developed three-dimensional form, rather than presenting only the final render.</p>
+ </div>
+ <div class="grid-two">
+  <div><div class="case-media"><img src="assets/vras/image-10.png" alt="Side-profile vehicle proportion and stance studies" loading="lazy"></div><div class="caption"><span>Side profile</span><span>Proportion and stance</span></div></div>
+  <div><div class="case-media"><img src="assets/vras/image-11.png" alt="Three-dimensional CAD studies of the reverse-trike" loading="lazy"></div><div class="caption"><span>3D form development</span><span>Volume and component layout</span></div></div>
+ </div>
+ <div class="case-media"><img src="assets/vras/image-12.png" alt="Vehicle colour, material and finish iterations" loading="lazy"></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><span class="index">09 / The mobility system</span><h2>Three connected components. One managed journey.</h2>
+  <p>Vrṣa is organised around a vehicle, a physical docking hub and a software control layer. Each component addresses a different point of failure in a shared fleet: the vehicle supports the ride, the hub manages the return and charging process, and Geo-Lock manages access and permitted movement.</p>
+ </div>
+ <div class="challenge-grid">
+  <div class="challenge"><span class="num">COMPONENT 01</span><h3>The smart vehicle</h3><p>A commercial-grade reverse-trike vehicle designed around repeated use, a swappable battery and onboard connectivity.</p></div>
+  <div class="challenge"><span class="num">COMPONENT 02</span><h3>The charging & parking hub</h3><p>A fixed point for vehicle access, mechanical docking and contact-based charging. The hub acts as the fleet's organised return point.</p></div>
+  <div class="challenge"><span class="num">COMPONENT 03</span><h3>Geo-Lock</h3><p>A location-aware control layer intended to manage vehicle access, speed and parking within defined operating areas.</p></div>
+ </div>
+ <div class="case-media"><img src="assets/vras/image-13.png" alt="Exploded system relationship across vehicle, hub and Geo-Lock" loading="lazy"></div>
+</div></section>
+
+
+
+<section><div class="wrap">
+ <div class="section-head"><span class="index">10 / Docking & charging hub</span><h2>A reliable place for every ride to begin and end.</h2>
+  <p>The hub is more than a parking stand. It is the controlled point where a rider authenticates access, where the vehicle is mechanically secured and where charging is initiated. The project proposes a contact-based auto-charging module and a mechanical locking system to reduce dependence on manual cable connection and informal parking.</p>
+ </div>
+ <div class="case-media"><img src="assets/vras/image-14.png" alt="Docking hub and vehicle integrated display layout" loading="lazy"></div>
+ <div class="caption"><span>Charging and parking hub</span><span>Access / Docking / Charging</span></div>
+ <div class="grid-three" style="margin-top:32px">
+  <div class="component"><span class="tag">01 / Access</span><h3>Display and ID-card slot</h3><p>The hub interface allows a user to identify and authenticate before taking a vehicle.</p></div>
+  <div class="component"><span class="tag">02 / Retention</span><h3>Mechanical locking</h3><p>The docking point physically secures the vehicle when a ride is complete.</p></div>
+  <div class="component"><span class="tag">03 / Energy</span><h3>Contact-based charging</h3><p>The charging interface is designed to connect when the vehicle is correctly docked.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><span class="index">11 / Geo-Lock</span><h2>Location becomes part of the vehicle's control system.</h2>
+  <p>Geo-Lock is the software layer that connects the vehicle to its operating area. The project describes it as an intelligent geofence controlling access, speed and parking. In crowded zones, the system is intended to govern speed; at the end of a ride, the vehicle must be returned to a designated hub and mechanically secured.</p>
+ </div>
+ <div class="case-media"><img src="assets/vras/image-15.png" alt="Campus spatial map for Geo-Lock operating zones" loading="lazy"></div>
+ <div class="caption"><span>Geo-Lock</span><span>Access / Speed / Parking control</span></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><span class="index">12 / User journey</span><h2>From spotting a vehicle to returning it to charge.</h2>
+  <p>The storyboard in the project deck describes a student's journey through the system. It begins with the need to reach a distant destination, then follows the steps required to access a vehicle, complete the ride and return it to the hub. The sequence shows how the vehicle, hub and Geo-Lock layer are intended to work together.</p>
+ </div>
+ <div class="split">
+  <div class="sequence">
+   <div class="sequence-item"><span class="n">01</span><div><h3>Locate a vehicle</h3><p>The student identifies an available vehicle at a nearby docking cluster.</p></div></div>
+   <div class="sequence-item"><span class="n">02</span><div><h3>Authenticate at the hub</h3><p>The student uses an ID card at the hub interface to authenticate access and initiate the ride.</p></div></div>
+   <div class="sequence-item"><span class="n">03</span><div><h3>Unlock and ride</h3><p>The vehicle unlocks and its integrated display indicates ride and Geo-Lock status.</p></div></div>
+   <div class="sequence-item"><span class="n">04</span><div><h3>Ride within the permitted zone</h3><p>The vehicle operates within the defined area, with speed control intended for crowded zones.</p></div></div>
+   <div class="sequence-item"><span class="n">05</span><div><h3>Dock and secure</h3><p>The ride ends when the vehicle is returned to a hub and mechanically secured, allowing the charging process to begin.</p></div></div>
+  </div>
+  <div class="case-media"><img src="assets/vras/image-16.png" alt="Five-step student journey storyboard" loading="lazy"></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><span class="index">13 / Final visualisation</span><h2>Vrṣa as a campus mobility service.</h2>
+  <p>The final visualisations should bring the complete proposal together: the reverse-trike vehicle, its docking and charging infrastructure, and the campus or commercial environment it is designed to serve. The strongest closing image will show the system in context, rather than presenting the vehicle as an isolated object.</p>
+ </div>
+ <div class="case-media"><img src="assets/vras/image-17.png" alt="Vrṣa vehicle and docking hub in campus plaza" loading="lazy"></div>
+ <div class="caption"><span>Vrṣa / Final system visual</span><span>Vehicle + hub + environment</span></div>
+ <div class="grid-two" style="margin-top:18px">
+  <div><div class="case-media"><img src="assets/vras/image-18.png" alt="Side profile render of Vrṣa vehicle and charging podium" loading="lazy"></div></div>
+  <div><div class="case-media"><img src="assets/vras/image-19.png" alt="Close-up of contact-based docking charging interface" loading="lazy"></div></div>
+ </div>
+ <div class="case-video-wrap" style="margin-top:34px">
+  <video controls playsinline preload="metadata" aria-label="Vrṣa campus micromobility project video">
+   <source src="assets/vras/video.mp4" type="video/mp4">
+   Your browser does not support the video tag.
+  </video>
+ </div>
+ <div class="caption"><span>Vrṣa / Project film</span><span>System demonstration</span></div>
+</div></section>
+</main>
+<footer class="case-prev-next-footer" aria-label="Project navigation"><div class="footer-nav-grid"><a class="footer-nav-card footer-nav-prev" href="AlertEye_ChapterNav_Updated.html"><span class="footer-nav-label">← Previous Project</span><span class="footer-nav-title">AlertEye</span></a><a class="footer-nav-card footer-nav-next" href="Yayavara_Unified_Portfolio_UI.html"><span class="footer-nav-label">Next Project →</span><span class="footer-nav-title">Yāyāvara</span></a></div></footer>
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+(() => {
+  const sections = [...document.querySelectorAll('main > section:not(.project-intro)')];
+  const linksRoot = document.getElementById('chapterInner');
+  const progress = document.getElementById('readProgress');
+  const backTop = document.getElementById('backTop');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  sections.forEach((section, index) => {
+    section.id = `chapter-${index + 1}`;
+    const indexLabel = section.querySelector('.section-no, .index');
+    const heading = section.querySelector('h2, h3');
+    let sectionName = indexLabel ? indexLabel.textContent.replace(/^\s*\d+\s*\/\s*/, '').trim() : '';
+    if (!sectionName && heading) sectionName = heading.textContent.trim();
+    sectionName = sectionName.replace(/\\s+/g, ' ').slice(0, 22);
+    const number = String(index + 1).padStart(2, '0');
+    const link = document.createElement('a');
+    link.className = 'chapter-link';
+    link.href = `#${section.id}`;
+    link.textContent = `${number} ${sectionName || 'SECTION'}`;
+    linksRoot.appendChild(link);
+  });
+
+  const links = [...linksRoot.querySelectorAll('.chapter-link')];
+
+  // A vertical mouse wheel over the chapter strip scrolls the chapter list sideways.
+  linksRoot.addEventListener('wheel', event => {
+    const maxScroll = linksRoot.scrollWidth - linksRoot.clientWidth;
+    if (maxScroll <= 0) return;
+    const verticalIntent = Math.abs(event.deltaY) > Math.abs(event.deltaX);
+    if (!verticalIntent) return;
+    const canMove = event.deltaY > 0
+      ? linksRoot.scrollLeft < maxScroll - 1
+      : linksRoot.scrollLeft > 1;
+    if (!canMove) return; // At either end, normal page scrolling continues.
+    event.preventDefault();
+    linksRoot.scrollLeft += event.deltaY;
+  }, { passive: false });
+
+  linksRoot.setAttribute('tabindex', '0');
+  linksRoot.setAttribute('aria-label', 'Case study sections. Use the mouse wheel here to scroll horizontally.');
+
+  const keepActiveInView = active => {
+    const itemRect = active.getBoundingClientRect();
+    const containerRect = linksRoot.getBoundingClientRect();
+    const clipped = itemRect.left < containerRect.left + 2 || itemRect.right > containerRect.right - 2;
+    if (!clipped) return;
+    const target = linksRoot.scrollLeft + (itemRect.left - containerRect.left)
+      - (linksRoot.clientWidth - itemRect.width) / 2;
+    linksRoot.scrollTo({ left: target, behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+
+  const updateProgress = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${max > 0 ? window.scrollY / max * 100 : 0}%`;
+    backTop.classList.toggle('visible', window.scrollY > 500);
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  if ('IntersectionObserver' in window) {
+    const activeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const index = sections.indexOf(entry.target);
+        links.forEach((link, i) => link.classList.toggle('active', i === index));
+        if (links[index]) keepActiveInView(links[index]);
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    sections.forEach(section => activeObserver.observe(section));
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: .08 });
+    document.querySelectorAll(
+      'main > section:not(.project-intro) .section-head,' +
+      'main > section:not(.project-intro) .visual,' +
+      'main > section:not(.project-intro) .placeholder,' +
+      'main > section:not(.project-intro) .split,' +
+      'main > section:not(.project-intro) .stats,' +
+      'main > section:not(.project-intro) .stat-grid,' +
+      'main > section:not(.project-intro) .data-grid,' +
+      'main > section:not(.project-intro) .note,' +
+      'main > section:not(.project-intro) .board,' +
+      'main > section:not(.project-intro) .directions,' +
+      'main > section:not(.project-intro) .product-grid,' +
+      'main > section:not(.project-intro) .material-band'
+    ).forEach(element => {
+      element.classList.add('reveal');
+      revealObserver.observe(element);
+    });
+  }
+
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+})();
+</script>
+</body>
+</html>

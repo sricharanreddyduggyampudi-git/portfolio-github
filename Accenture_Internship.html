@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F1F1">
+  <title>UX Engineering Analyst Intern | Accenture — Sri Charan Reddy</title>
+  <link rel="stylesheet" href="project-case.css">
+  <style>
+    .wrap {
+      width: var(--page);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .summary-overview {
+      display: grid;
+      grid-template-columns: 0.68fr 1.32fr;
+      gap: 6vw;
+      align-items: start;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--line);
+    }
+    .summary-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .summary-fact {
+      padding: 20px 22px 8px 0;
+      border-right: 1px solid var(--line);
+    }
+    .summary-fact + .summary-fact {
+      padding-left: 24px;
+    }
+    .summary-fact:last-child {
+      border-right: 0;
+    }
+    .summary-fact span {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .summary-fact strong {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(20px, 3vw, 38px);
+    }
+    .grid-three {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(18px, 2.5vw, 28px);
+    }
+    .grid-three .card {
+      display: flex;
+      flex-direction: column;
+    }
+    .card .case-media.card-media {
+      margin-top: auto;
+      padding-top: 18px !important;
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+    }
+    .card .case-media.card-media img {
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      background: #FFFFFF;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+    .chapter-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 6px 0;
+    }
+    .chapter-links::-webkit-scrollbar {
+      display: none;
+    }
+    .back-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      z-index: 110;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .back-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    @media (max-width: 820px) {
+      .summary-overview,
+      .summary-facts,
+      .grid-two,
+      .grid-three,
+      .split {
+        grid-template-columns: 1fr;
+      }
+      .summary-fact {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 14px 0 !important;
+      }
+      .summary-fact:last-child {
+        border-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+  <!-- Full-Viewport Hero -->
+  <div class="landing-stage light-hero" id="top">
+    <img class="landing-image" src="assets/accenture/hero-image.png" alt="Accenture brand mark for UX Engineering Analyst Internship">
+    <h1 class="landing-title">UX Engineering Analyst Intern | Accenture</h1>
+  </div>
+
+  <!-- Sticky Post-Hero Header -->
+  <header class="site-header">
+    <a class="brand" href="#top"><span>Accenture</span> / UX ENGINEERING</a>
+    <div class="header-meta">INDUSTRY INTERNSHIP · DESIGN SYSTEMS &amp; DATA VISUALIZATION</div>
+    <div class="header-actions">
+      <a class="header-link" href="index.html">Home</a>
+      <a class="header-link" href="design-yard.html">Design Yard</a>
+    </div>
+  </header>
+
+  <!-- Sticky Section Navigation Directly Below Header -->
+  <nav class="chapter-bar" aria-label="Internship sections">
+    <div class="chapter-inner">
+      <span class="chapter-label">On this page</span>
+      <div class="chapter-links" id="chapterLinks"></div>
+    </div>
+  </nav>
+
+  <!-- Introduction Summary -->
+  <section class="project-summary" aria-label="Internship overview">
+    <div class="wrap">
+      <div class="summary-overview">
+        <div class="summary-kicker">Industry internship / Design systems</div>
+        <div>
+          <p class="summary-description">Contributed to a modular Data Visualization system and reusable design-system patterns for enterprise digital products—working across scalable Figma components, design tokens, accessibility compliance, and cross-functional agile delivery.</p>
+          <p class="summary-note">Note: Completed under a non-disclosure agreement (NDA). All confidential client screens and proprietary internal assets are excluded; representative visuals are used below for high-level context only.</p>
+        </div>
+      </div>
+      <div class="summary-facts">
+        <div class="summary-fact"><span>Role</span><strong>UX Engineering Analyst Intern</strong></div>
+        <div class="summary-fact"><span>Organization</span><strong>Accenture</strong></div>
+        <div class="summary-fact"><span>Focus Areas</span><strong>Modular Data Visualization · Design Systems · Figma Tokens</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <section id="overview">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="index">01 / Role &amp; Project Focus</span>
+          <h2>Building structured foundations for enterprise data communication.</h2>
+          <p>During my internship as a UX Engineering Analyst Intern at Accenture, my work centered on a modular Data Visualization system and a reusable component library intended to support consistent enterprise digital experiences.</p>
+          <p>Rather than treating charts, dashboards, and interface elements as isolated one-off visuals, the objective was to organize reusable design building blocks so teams could adapt data presentations cleanly across multiple product contexts and brand requirements.</p>
+        </div>
+
+        <div class="grid-three">
+          <article class="card">
+            <span class="tag">01 / System Structure</span>
+            <h3>Modular Data Visualization</h3>
+            <p>Designed modular chart and visualization components structured for reuse across diverse enterprise reporting scenarios.</p>
+            <div class="case-media card-media">
+              <img src="assets/accenture/system-structure.png" alt="Modular Data Visualization system structure visual" loading="lazy">
+            </div>
+          </article>
+          <article class="card">
+            <span class="tag">02 / Token Architecture</span>
+            <h3>Scalable Figma Tokens</h3>
+            <p>Applied design tokens for typography, spacing, and color semantics to support consistent brand customization across products.</p>
+            <div class="case-media card-media">
+              <img src="assets/accenture/token-architecture.png" alt="Scalable Figma Tokens architecture visual" loading="lazy">
+            </div>
+          </article>
+          <article class="card">
+            <span class="tag">03 / Inclusive Craft</span>
+            <h3>Accessibility Compliance</h3>
+            <p>Evaluated visual contrast, legibility, and clear hierarchy so data representations remained readable for diverse users.</p>
+            <div class="case-media card-media">
+              <img src="assets/accenture/inclusive-craft.png" alt="Inclusive Craft and accessibility compliance visual" loading="lazy">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="design-system">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="index">02 / Design Systems &amp; Figma Workflow</span>
+          <h2>Connecting reusable components with token-driven customization.</h2>
+          <p>A core part of the internship focused on understanding how enterprise design systems scale without losing consistency. Working inside Figma, I practiced structuring component variants, nested properties, and token bindings so updates could propagate predictably across layouts.</p>
+          <p>This workflow highlighted the difference between drawing individual screens and architecting a shared library that both designers and engineers can interpret reliably.</p>
+        </div>
+
+        <div class="split">
+          <div class="case-media">
+            <img src="assets/accenture/design-systems-figma-workflow.png" alt="Design Systems and Figma Workflow visual" loading="lazy">
+          </div>
+          <div>
+            <div class="callout">Reusable patterns turn visual consistency into a repeatable system.</div>
+            <p><strong>Component-based workflows:</strong> Structuring atomic elements, chart containers, legends, and states with clean naming and predictable behavior.</p>
+            <p><strong>Brand customization:</strong> Separating semantic tokens from fixed hex values so interfaces can adapt cleanly to varied enterprise brand guidelines.</p>
+            <p><strong>Pattern documentation:</strong> Organizing clear component guidelines to support handoff and presentation reviews.</p>
+          </div>
+        </div>
+        <div class="caption"><span>Design Systems &amp; Figma Workflow</span><span>Component &amp; token workflow concept</span></div>
+      </div>
+    </section>
+
+    <section id="data-visualization">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="index">03 / Data Visualization &amp; Accessibility</span>
+          <h2>Making complex information legible, structured, and accessible.</h2>
+          <p>Enterprise interfaces often rely on dense metrics and comparative datasets. My work involved exploring how data visualization patterns—such as hierarchy, axis clarity, color differentiation, and responsive container sizing—can communicate clearly without visual clutter.</p>
+          <p>Accessibility considerations were integrated into component decisions, paying close attention to contrast ratios, clear labeling, and avoiding color-only encoding wherever possible.</p>
+        </div>
+
+        <div class="case-media">
+          <img src="assets/accenture/data-visualization-accessibility.png" alt="Data Visualization and Accessibility visual" loading="lazy">
+        </div>
+        <div class="caption"><span>Data Visualization &amp; Accessibility</span><span>Structured &amp; accessible data communication</span></div>
+      </div>
+    </section>
+
+    <section id="collaboration">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="index">04 / Agile Collaboration &amp; Delivery</span>
+          <h2>Bridging design intent and engineering feasibility.</h2>
+          <p>Working alongside agile engineering and design teams offered firsthand insight into how design concepts move from early exploration to presentation-ready client deliverables. Regular reviews helped align visual components with technical constraints, implementation timelines, and stakeholder expectations.</p>
+        </div>
+
+        <div class="grid-two">
+          <article class="card">
+            <span class="tag">Cross-Functional Process</span>
+            <h3>Design &amp; Engineering Alignment</h3>
+            <p>Collaborated with engineering and design teammates to prototype modular patterns, iterate on feedback, and prepare clear presentation-ready assets.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Scope &amp; Integrity</span>
+            <h3>Team Contribution</h3>
+            <p>Focused on design-system prototyping, token organization, and visual asset preparation within a larger multidisciplinary delivery team.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="learnings">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="index">05 / Key Learnings</span>
+          <h2>Strengthening foundations in systems thinking and digital craft.</h2>
+          <p>This internship broadened my design practice beyond physical industrial products into large-scale digital systems, reinforcing how structured thinking and clarity serve both physical and screen-based experiences.</p>
+        </div>
+
+        <div class="grid-three">
+          <article class="card">
+            <span class="tag">Learning 01</span>
+            <h3>Scalable Component Architecture</h3>
+            <p>Learned how disciplined component hierarchies and Figma token structures reduce duplication and keep multi-product libraries maintainable.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Learning 02</span>
+            <h3>Accessible Data Communication</h3>
+            <p>Gained practical experience balancing visual density, contrast compliance, and flexible brand theming across data visualization patterns.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Learning 03</span>
+            <h3>Agile Team Workflows</h3>
+            <p>Developed stronger fluency collaborating across design and engineering disciplines under iterative sprint timelines and NDA client standards.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Prev/Next Internship Footer (Accenture -> Back to Oimake only) -->
+  <footer class="case-prev-next-footer" aria-label="Internship navigation">
+    <div class="footer-nav-grid">
+      <a class="footer-nav-card footer-nav-prev" href="OiMake_Lore_Landing.html">
+        <span class="footer-nav-label">← Previous Internship</span>
+        <span class="footer-nav-title">Lore at Oimake</span>
+      </a>
+      <div></div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+
+  <script>
+    (() => {
+      const sections = [...document.querySelectorAll('main > section')];
+      const linksRoot = document.getElementById('chapterLinks');
+      const progress = document.getElementById('readProgress');
+      const backTop = document.getElementById('backTop');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      sections.forEach((section, index) => {
+        if (!section.id) section.id = `chapter-${index + 1}`;
+        const indexText = section.querySelector('.index')?.textContent || '';
+        const label = indexText.replace(/^\s*\d+\s*\/\s*/, '').trim() || `Section ${index + 1}`;
+        const link = document.createElement('a');
+        link.href = `#${section.id}`;
+        link.textContent = `${String(index + 1).padStart(2, '0')} ${label}`;
+        linksRoot.appendChild(link);
+      });
+
+      const links = [...linksRoot.querySelectorAll('a')];
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = `${max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0}%`;
+        backTop.classList.toggle('visible', window.scrollY > window.innerHeight + 120);
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+
+      if ('IntersectionObserver' in window) {
+        const spy = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const active = links.find(link => link.hash === `#${entry.target.id}`);
+            links.forEach(link => {
+              const isActive = link === active;
+              link.classList.toggle('active', isActive);
+              if (isActive) link.setAttribute('aria-current', 'location');
+              else link.removeAttribute('aria-current');
+            });
+          });
+        }, { rootMargin: '-22% 0px -65% 0px', threshold: 0 });
+        sections.forEach(section => spy.observe(section));
+      }
+
+      backTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F1F1">
+  <title>Design Yard — Sri Charan Reddy</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .yard-page-shell {
+      max-width: var(--canvas-max-width);
+      margin: 0 auto;
+      padding: clamp(48px, 6vw, 88px) var(--gutter-fluid) 100px;
+    }
+    .yard-page-intro {
+      max-width: 980px;
+      margin: 0 auto clamp(38px, 5vw, 60px);
+    }
+    .yard-page-kicker {
+      display: block;
+      color: #444444;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .yard-page-title {
+      color: #111111;
+      font: 900 clamp(3rem, 8vw, 6.8rem)/0.94 var(--font-heading);
+      letter-spacing: -0.055em;
+      margin: 0 0 20px;
+    }
+    .yard-page-description {
+      max-width: 72ch;
+      color: #1E1E1E;
+      font-family: var(--font-body);
+      font-size: clamp(1.02rem, 1.2vw, 1.15rem);
+      line-height: 1.8;
+      margin: 0;
+    }
+    .yard-tab-switcher {
+      margin: 0 auto 44px;
+    }
+    .yard-panel {
+      margin: 0 auto;
+    }
+    .yard-archive-entry {
+      min-width: 0;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(0, 0, 0, 0.11);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      transition: transform 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    a.yard-archive-entry {
+      cursor: pointer;
+    }
+    a.yard-archive-entry:hover {
+      transform: translateY(-5px);
+      background: #FFFFFF;
+      border-color: #111111;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+    }
+    .yard-entry-static {
+      cursor: default;
+    }
+    .yard-entry-static:hover {
+      transform: none;
+      background: rgba(255, 255, 255, 0.75);
+      border-color: rgba(0, 0, 0, 0.11);
+      box-shadow: none;
+    }
+    .yard-entry-static:hover .yard-image-wrap img {
+      transform: none;
+    }
+    .yard-image-wrap {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+    }
+    .yard-image-wrap.dark-thumb {
+      background: #141619;
+    }
+    .yard-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .yard-image-wrap img.contain-thumb {
+      object-fit: contain;
+    }
+    .yard-entry-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 4px;
+    }
+    .archive-badge {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #444444;
+    }
+    .yard-entry-meta h3 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.38rem, 2vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: #111111;
+      margin: 0;
+    }
+    .yard-entry-role {
+      font-family: var(--font-heading);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #262626;
+      margin: 0;
+    }
+    .yard-entry-meta p {
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: #1E1E1E;
+      margin: 0;
+    }
+    .yard-entry-meta ul {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .yard-entry-meta ul li {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: #1E1E1E;
+      padding-left: 16px;
+      position: relative;
+    }
+    .yard-entry-meta ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #111111;
+      font-weight: 700;
+    }
+    .yard-entry-action {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+      color: #111111;
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    @media (max-width: 760px) {
+      .yard-page-shell { padding-top: 38px; }
+      .yard-panel { grid-template-columns: 1fr; gap: 24px; }
+    }
+  </style>
+</head>
+<body class="lore-page">
+  <header class="site-header">
+    <div class="header-left">
+      <a class="brand-badge" href="index.html" aria-label="Return to home">SCR</a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a class="nav-pill active" href="design-yard.html">Design Yard</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="header-action-pill" href="mailto:scr30.design@gmail.com"><span>Get in Touch ↗</span></a>
+    </div>
+  </header>
+
+  <main class="yard-page-shell">
+    <section class="yard-page-intro" aria-labelledby="yard-title">
+      <span class="yard-page-kicker">Projects · Systems · Research · Internships</span>
+      <h1 class="yard-page-title" id="yard-title">Design Yard<span aria-hidden="true">.</span></h1>
+      <p class="yard-page-description">All projects, furniture systems, mobility concepts, product explorations, research studies and industry internship work gathered in one place.</p>
+    </section>
+
+    <div class="yard-tab-switcher" role="tablist" aria-label="Archive categories">
+      <button class="yard-tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="projects" data-tab="projects">Projects <span>(06)</span></button>
+      <button class="yard-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="internships" data-tab="internships">Internships <span>(03)</span></button>
+    </div>
+
+    <!-- PROJECTS: Exact specified order -->
+    <section class="yard-panel active" id="projects" role="tabpanel" aria-label="Projects">
+      <!-- 1. AlertEye -->
+      <a class="yard-archive-entry" href="AlertEye_ChapterNav_Updated.html" aria-label="Open AlertEye case study">
+        <div class="yard-image-wrap">
+          <img src="assets/alert-eye/image-1.png" alt="AlertEye driver safety app identity" class="contain-thumb">
+        </div>
+        <div class="yard-entry-meta">
+          <span class="archive-badge">Driver safety UX</span>
+          <h3>AlertEye</h3>
+          <p>A driver-safety app concept using a smartphone camera and an external infrared illuminator to monitor signs associated with drowsiness.</p>
+        </div>
+      </a>
+
+      <!-- 2. Vrṣa — Micromobility -->
+      <a class="yard-archive-entry" href="Vrsa_Unified_Portfolio_UI.html" aria-label="Open Vrṣa — Micromobility case study">
+        <div class="yard-image-wrap">
+          <img src="assets/vras/image-1.png" alt="Vrṣa reverse-trike micromobility vehicle and docking hub">
+        </div>
+        <div class="yard-entry-meta">
+          <span class="archive-badge">Campus micromobility</span>
+          <h3>Vrṣa — Micromobility</h3>
+          <p>A connected campus mobility system bringing together a compact reverse-trike vehicle, docking hubs and location-aware controls.</p>
+        </div>
+      </a>
+
+      <!-- 3. Yāyāvara -->
+      <a class="yard-archive-entry" href="Yayavara_Unified_Portfolio_UI.html" aria-label="Open Yāyāvara case study">
+        <div class="yard-image-wrap">
+          <img src="assets/yayavara/image-1.png" alt="Yāyāvara modular flat-pack furniture system">
+        </div>
+        <div class="yard-entry-meta">
+          <span class="archive-badge">Furniture system</span>
+          <h3>Yāyāvara</h3>
+          <p>Furniture designed to move with its owner: a modular flat-pack four-piece home system that consolidates into a compact bundle and assembles without tools.</p>
+        </div>
+      </a>
+
+      <!-- 4. Strikefly -->
+      <a class="yard-archive-entry" href="Strikefly_ChapterNav_Updated.html" aria-label="Open Strikefly case study">
+        <div class="yard-image-wrap">
+          <img src="assets/strikefly/image-1.png" alt="Strikefly leather drawstring bag for boxing gloves">
+        </div>
+        <div class="yard-entry-meta">
+          <span class="archive-badge">Leather &amp; fabric</span>
+          <h3>Strikefly</h3>
+          <p>A leather drawstring bag designed specifically for boxing gloves, with a dragonfly-inspired surface identity.</p>
+        </div>
+      </a>
+
+      <!-- 5. VIVUS -->
+      <a class="yard-archive-entry" href="VIVUS_ChapterNav_Updated.html" aria-label="Open VIVUS case study">
+        <div class="yard-image-wrap">
+          <img src="assets/vivus/image-1.png" alt="VIVUS anemone-inspired sculptural sofa">
+        </div>
+        <div class="yard-entry-meta">
+          <span class="archive-badge">Anemone-inspired sofa</span>
+          <h3>VIVUS</h3>
+          <p>A sculptural seating project translating the structure and movement of a sea anemone into an upholstered furniture form.</p>
+        </div>
+      </a>
+
+      <!-- 6. Inside the Bus -->
+      <a class="yard-archive-entry" href="Inside_the_Bus_Ergonomics_Case_Study.html" aria-label="Open Inside the Bus case study">
+        <div class="yard-image-wrap">
+          <img src="assets/inside-the-bus/hero.webp" alt="Inside the Bus public transport ergonomics study">
+        </div>
+        <div class="yard-entry-meta">
+          <span class="archive-badge">Public transport ergonomics</span>
+          <h3>Inside the Bus</h3>
+          <p>A class research study examining spatial utilisation and the ergonomic experience of drivers and passengers inside a state transport bus.</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- INTERNSHIPS: Exact specified order -->
+    <section class="yard-panel" id="internships" role="tabpanel" aria-label="Internships">
+      <!-- 1. Oimake -->
+      <a class="yard-archive-entry" href="OiMake_Lore_Landing.html" aria-label="Open Oimake internship case study">
+        <div class="yard-image-wrap">
+          <img src="assets/oimake/led-bag/image-1.png" alt="Oimake STEAM product design internship">
+        </div>
+        <div class="yard-entry-meta">
+          <span class="archive-badge">Industry internship · STEAM product design</span>
+          <h3>Oimake</h3>
+          <p>An internship case study documenting product design work around the LED Light Bag and hands-on STEAM products for children.</p>
+          <span class="yard-entry-action">Explore case study <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+
+      <!-- 2. Accenture -->
+      <a class="yard-archive-entry" href="Accenture_Internship.html" aria-label="Open Accenture internship overview">
+        <div class="yard-image-wrap">
+          <img src="assets/accenture/hero-image.png" alt="Accenture UX Engineering Analyst internship" class="contain-thumb">
+        </div>
+        <div class="yard-entry-meta">
+          <span class="archive-badge">Industry internship · Design systems</span>
+          <h3>Accenture</h3>
+          <div class="yard-entry-role">UX Engineering Analyst Intern | Accenture</div>
+          <p>Designed a modular Data Visualization system with scalable components, Figma tokens, and accessibility compliance in collaboration with agile engineering and design teams.</p>
+          <span class="yard-entry-action">Explore case study <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+
+      <!-- 3. Why Labs (non-clickable informational entry) -->
+      <article class="yard-archive-entry yard-entry-static" aria-label="Why Labs internship summary">
+        <div class="yard-image-wrap dark-thumb">
+          <img src="assets/why-labs/why-labs.jpg" alt="Why Labs Research Strategy Design logo">
+        </div>
+        <div class="yard-entry-meta">
+          <span class="archive-badge">Industry internship · Strategy &amp; DFM</span>
+          <h3>Why Labs</h3>
+          <div class="yard-entry-role">Business Strategy Design Intern | Why Labs</div>
+          <ul>
+            <li>Gained hands-on understanding of Design for Manufacturing (DFM) principles and product manufacturability constraints.</li>
+            <li>Observed and analyzed business strategies and executive decision-making approaches within real-world manufacturing contexts.</li>
+            <li>Learned to bridge industrial design, tooling feasibility, BOM margins, and business economics for holistic product development.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="dynamic-scroll-wrapper yard-footer-wrap">
+    <footer class="lore-goodbye-section" aria-label="Farewell and Connect">
+      <div class="goodbye-main-grid">
+        <div class="goodbye-brand-block">
+          <h2 class="goodbye-heading">SEE YOU ALL AROUND.</h2>
+          <div class="telugu-signature-block" aria-label="Telugu signature: Sri Charan Reddy">
+            <span class="telugu-name-text">శ్రీ చరణ్ రెడ్డి</span>
+            <span class="telugu-badge-label">SRI CHARAN REDDY · కలుద్దాం</span>
+          </div>
+        </div>
+        <div class="goodbye-connect-block">
+          <div class="peeking-footer-menu" aria-label="Quick Navigation">
+            <a class="peeking-menu-item" href="mailto:scr30.design@gmail.com"><span class="link-icon">✉</span> Email ↗</a>
+            <a class="peeking-menu-item" href="https://www.linkedin.com/in/sri-charan-reddy-dyggyampudi" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

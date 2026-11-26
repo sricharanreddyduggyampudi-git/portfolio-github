@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F1F1F1">
+<title>AlertEye — Portfolio Case Study</title>
+<style>
+
+:root{
+  --paper:#f7f7f4;--surface:#fff;--surface-2:#f0efec;--ink:#20211f;--muted:#777873;
+  --line:#deded8;--purple:#684a36;--purple-deep:#20211f;--purple-soft:#eeeae4;
+  --amber:#f5b83d;--yellow:#f5df55;--green:#b8d37d;--red:#c66b56;
+  --sans:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --page:min(1240px,88vw);--header:66px;--ease:cubic-bezier(.2,.75,.25,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 72px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+::selection{background:var(--yellow);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.skip-link{position:fixed;top:10px;left:10px;z-index:200;transform:translateY(-150%);background:var(--purple-deep);color:#fff;padding:10px 14px;border-radius:3px}
+.skip-link:focus{transform:translateY(0)}
+.read-progress{position:fixed;inset:0 auto auto 0;width:0;height:3px;background:var(--purple);z-index:120;transition:width .08s linear}
+.site-header{height:var(--header);padding:0 6vw;display:flex;align-items:center;justify-content:space-between;gap:24px;position:sticky;top:0;background:rgba(247,247,244,.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);z-index:100}
+.brand{font-size:15px;font-weight:800;letter-spacing:-.055em;white-space:nowrap}.brand span{color:var(--purple)}
+.header-meta{display:flex;align-items:center;gap:22px;color:var(--muted);font:9px var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.header-meta span+span::before{content:"/";padding-right:22px;color:#b2b2ab}
+.header-actions{display:flex;align-items:center;gap:10px}
+.header-link{font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:9px 0;transition:color .2s ease}
+.header-link:hover{color:var(--purple)}
+.menu-toggle{display:none;width:38px;height:38px;border:1px solid var(--line);background:transparent;border-radius:50%;cursor:pointer;align-items:center;justify-content:center;color:var(--ink)}
+.menu-toggle svg{width:16px;height:16px}
+main{max-width:1600px;margin:auto}
+.wrap{width:var(--page);margin:0 auto}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(76px,12.2vw,164px);line-height:.79;letter-spacing:-.105em;margin:18px 0 22px;font-weight:800}
+h2{font-size:clamp(34px,4.25vw,58px);line-height:1.02;letter-spacing:-.075em;margin:10px 0 20px;font-weight:700;max-width:1000px}
+h3{font-size:clamp(18px,1.8vw,22px);line-height:1.22;letter-spacing:-.045em;margin:0 0 9px;font-weight:700}
+p{font-size:14px;line-height:1.8;color:#666762;max-width:76ch;margin:0 0 14px}
+.lead{font-size:clamp(18px,1.75vw,23px);line-height:1.48;letter-spacing:-.035em;color:#454641;max-width:700px}
+.eyebrow,.index,.caption,.tag,.spec-label,.meta-label{font:9px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.eyebrow{color:var(--purple)}
+.hero{padding:76px 0 66px}
+.hero-top{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:5vw;align-items:end;margin-top:33px}
+.hero-title-wrap{position:relative}
+.hero-title-wrap::after{content:"";display:block;width:clamp(48px,7vw,92px);height:7px;background:var(--yellow);margin:27px 0 0 7px}
+.hero h1 .period{color:var(--purple)}
+.hero-copy{padding:0 0 5px}
+.hero-copy .lead{margin-bottom:25px}
+.hero-note{font:10px/1.8 var(--mono);color:var(--muted);max-width:360px;border-left:2px solid var(--yellow);padding-left:14px}
+.hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:36px}
+.hero-fact{padding:15px 16px 16px 0}.hero-fact+.hero-fact{border-left:1px solid var(--line);padding-left:18px}
+.hero-fact label{display:block;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.hero-fact strong{display:block;font-size:12px;line-height:1.4;font-weight:600}
+.hero-image{margin-top:45px}
+.hero-caption{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--line);font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* A small horizontal chapter index keeps the long case study easy to scan. */
+.chapter-bar{position:sticky;top:var(--header);z-index:80;background:rgba(247,247,244,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.chapter-inner{width:var(--page);margin:auto;display:flex;align-items:center;gap:18px;min-height:48px}
+.chapter-label{flex:0 0 auto;font:9px var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.chapter-links{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;padding:7px 0;min-width:0;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.chapter-links::-webkit-scrollbar{display:none}
+.chapter-links a{flex:0 0 auto;padding:7px 9px;border:1px solid transparent;border-radius:2px;font:9px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#858680;transition:all .2s ease}
+.chapter-links a:hover{color:var(--purple);background:var(--purple-soft)}
+.chapter-links a.active{color:#fff;background:var(--purple);border-color:var(--purple)}
+section{padding:88px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--header) + 67px)}
+.section-head{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:5vw;row-gap:0;margin-bottom:38px;align-items:start}
+.section-head .index{grid-column:1;grid-row:1 / span 2;display:block;color:var(--purple);padding-top:9px;white-space:nowrap}
+.section-head h2{grid-column:2;margin:0 0 18px;max-width:940px}
+.section-head p{grid-column:2;margin:0 0 12px;max-width:82ch}
+.section-head p:last-child{margin-bottom:0}
+.ph{min-height:300px;background:#eeece6;border:1px solid #e1dfe4;position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.ph::before,.ph::after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(104,74,54,.14);border-radius:50%;aspect-ratio:1}
+.ph::before{width:58%}.ph::after{width:38%}
+.ph::before{transform:translateX(-15%)}.ph::after{transform:translateX(25%)}
+.ph::marker{display:none}
+.ph.large{min-height:480px}.ph.tall{min-height:410px}.ph.compact{min-height:235px}.ph.wide{min-height:360px}
+.ph.dark{background:#242421;border-color:#242421}.ph.dark::before,.ph.dark::after{border-color:rgba(245,223,85,.23)}
+.ph-content{position:relative;z-index:1;max-width:520px;text-align:center;padding:28px}
+.ph-content strong{display:block;font:10px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--purple);margin-bottom:10px}
+.ph-content span{display:block;color:#77727b;font-size:12px;line-height:1.65}
+.ph.dark .ph-content strong{color:var(--yellow)}.ph.dark .ph-content span{color:#cbc4d0}
+.caption{display:flex;justify-content:space-between;gap:15px;padding:11px 0 0;font-size:8px;color:#8a8b85}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid-three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.callout{font-size:clamp(25px,3.1vw,42px);letter-spacing:-.07em;line-height:1.08;max-width:780px;margin:0 0 22px;font-weight:600}
+.note{border-top:1px solid var(--line);padding:17px 0;margin-top:30px;display:grid;grid-template-columns:155px minmax(0,1fr);gap:22px}
+.note strong{font-size:14px;letter-spacing:-.02em}.note p{margin:0;max-width:82ch}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:34px 0}
+.stat{background:var(--surface);padding:25px 24px 23px;min-height:112px}
+.stat strong{font-size:36px;line-height:1;letter-spacing:-.08em;display:block;color:var(--purple)}
+.stat span{display:block;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.data-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
+.data{background:var(--surface);padding:20px}.data b{font-size:28px;letter-spacing:-.07em;display:block}.data span{font:9px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.data small{display:block;font-size:12px;color:#696a65;margin-top:8px;line-height:1.55}
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.method,.component{border-top:1px solid var(--line);padding-top:16px}
+.method .tag,.component .tag,.feature .tag{color:var(--purple)}
+.method h3,.component h3{margin:14px 0 8px}.method p,.component p,.feature p{font-size:13px}
+.sequence{border-top:1px solid var(--line)}
+.sequence-item{display:grid;grid-template-columns:42px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.sequence-item .n{font:10px var(--mono);color:var(--purple);padding-top:3px}.sequence-item h3{margin:0 0 5px}.sequence-item p{margin:0;font-size:13px;max-width:78ch}
+.alert-scale{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:30px}
+.alert-level{background:#eeece6;padding:16px 13px;min-height:172px;border-top:3px solid var(--purple)}
+.alert-level:nth-child(4){border-color:#b17d2c;background:#f4ecd9}
+.alert-level:nth-child(5),.alert-level:nth-child(6){background:#f1e5e1;border-color:#bb6655}
+.alert-level b{display:block;font:9px var(--mono);text-transform:uppercase;color:var(--purple);margin-bottom:14px;letter-spacing:.07em}
+.alert-level strong{font-size:14px;line-height:1.2;display:block;margin-bottom:8px;letter-spacing:-.03em}
+.alert-level p{font-size:11px;line-height:1.5;margin:0}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:24px 0}
+.swatch{height:104px;padding:12px;display:flex;align-items:end;font:9px var(--mono);color:#fff;letter-spacing:.05em}
+.swatch.light{color:#292329}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.feature{border-top:1px solid var(--line);padding:17px 0}.feature h3{margin:12px 0 7px}.feature p{max-width:62ch}
+.dark-band{background:var(--purple-deep);color:#f7f6f2;padding:78px 0}
+.dark-band h2{color:#f7f6f2}.dark-band p{color:#ccc5d2}.dark-band .index{color:var(--yellow)}
+footer{padding:32px 6vw 38px;border-top:1px solid #383631;background:var(--purple-deep);display:flex;justify-content:space-between;gap:25px;color:#c9c2ce;font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.back-top{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.92);color:var(--purple);display:grid;place-items:center;z-index:70;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,background .2s ease;box-shadow:0 6px 22px rgba(31,24,39,.08);cursor:pointer}
+.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{background:var(--yellow)}.back-top svg{width:16px;height:16px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s var(--ease),transform .65s var(--ease)}.reveal.in-view{opacity:1;transform:translateY(0)}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+@media(max-width:960px){:root{--page:88vw}.header-meta{gap:12px}.header-meta span+span::before{padding-right:12px}.alert-scale{grid-template-columns:repeat(3,1fr)}.chapter-inner{gap:12px}.chapter-label{display:none}}
+@media(max-width:760px){
+  :root{--header:62px;--page:88vw}
+  .site-header{padding:0 6vw}.header-meta{display:none}.header-link{display:none}.menu-toggle{display:flex}
+  .hero{padding:55px 0 48px}.hero-top{align-items:flex-start}.hero-top .eyebrow:last-child{text-align:right;max-width:145px}
+  .hero-grid,.split{grid-template-columns:1fr;gap:18px}.hero-grid{margin-top:25px}.hero h1{font-size:clamp(76px,20vw,132px)}.hero-copy{max-width:620px}.hero-image{margin-top:28px}
+  .hero-facts{grid-template-columns:1fr 1fr}.hero-fact:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:14px 0}.hero-fact:nth-child(2){padding-left:16px}.hero-fact strong{font-size:11px}
+  .chapter-bar{top:var(--header)}.chapter-inner{width:88vw;min-height:44px}.chapter-links{gap:2px}.chapter-links a{padding:7px 8px;font-size:8px}
+  section{padding:65px 0}.section-head{grid-template-columns:1fr;gap:0;margin-bottom:28px}.section-head .index{grid-column:1;grid-row:auto;padding:0 0 10px}.section-head h2,.section-head p{grid-column:1}.section-head h2{margin-bottom:15px}
+  .ph.large{min-height:350px}.ph.tall{min-height:300px}.ph.wide{min-height:280px}.ph.compact{min-height:190px}
+  .grid-two,.grid-three,.method-grid,.feature-grid{grid-template-columns:1fr;gap:18px}.stat-grid,.data-grid{grid-template-columns:1fr 1fr}.note{grid-template-columns:1fr;gap:8px}.alert-scale{grid-template-columns:1fr 1fr}.palette{grid-template-columns:repeat(2,1fr)}footer{flex-direction:column;padding:28px 6vw}
+}
+@media(max-width:420px){.hero-top{font-size:8px}.hero-facts{grid-template-columns:1fr 1fr}.stat-grid,.data-grid{grid-template-columns:1fr}.alert-scale{grid-template-columns:1fr 1fr}.back-top{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.back-top,.chapter-links a{transition:none}}
+
+
+/* ================================================
+   LANDING HERO — image block with a single title
+   The image area intentionally contains no extra copy.
+   ================================================ */
+.landing-hero{width:100%;padding:0}
+.landing-stage{
+  width:100%;height:clamp(480px, calc(100svh - 188px), 820px);min-height:480px;
+  display:grid;place-items:center;overflow:hidden;position:relative;
+  background:#050505;color:#f7f7f4;
+}
+.landing-stage h1{
+  margin:0;padding:24px;
+  color:#f7f7f4;font-size:clamp(34px,4.4vw,66px);
+  line-height:1;letter-spacing:-.045em;font-weight:700;
+  text-align:center;white-space:nowrap;
+}
+/* Keep the title readable if a real product photograph is added as the stage background. */
+.landing-details{
+  width:min(1240px,88vw);margin:0 auto;padding:46px 0 40px;
+}
+.landing-intro{
+  display:grid;grid-template-columns:.72fr 1.28fr;gap:6vw;
+  align-items:start;padding-bottom:34px;border-bottom:1px solid var(--line);
+}
+.landing-intro-label{
+  color:var(--purple);font:9px var(--mono);letter-spacing:.1em;
+  text-transform:uppercase;padding-top:7px;
+}
+.landing-description{
+  max-width:760px;margin:0 0 18px;color:#343531;
+  font-size:clamp(17px,1.65vw,22px);line-height:1.55;letter-spacing:-.025em;
+}
+.landing-note{
+  max-width:620px;margin:0;padding-left:14px;border-left:2px solid var(--yellow);
+  color:var(--muted);font:10px/1.8 var(--mono);
+}
+.landing-facts{
+  display:grid;grid-template-columns:repeat(3,1fr);margin:0;
+  border-bottom:1px solid var(--line);
+}
+.landing-fact{padding:17px 18px 18px 0;min-width:0}
+.landing-fact+.landing-fact{border-left:1px solid var(--line);padding-left:20px}
+.landing-fact label{
+  display:block;margin-bottom:7px;color:var(--muted);
+  font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;
+}
+.landing-fact strong{display:block;color:var(--ink);font-size:12px;line-height:1.5;font-weight:600}
+@media(max-width:760px){
+  .landing-stage{height:62svh;min-height:420px;max-height:650px}
+  .landing-stage h1{font-size:clamp(32px,8vw,48px)}
+  .landing-details{width:88vw;padding:30px 0 28px}
+  .landing-intro{grid-template-columns:1fr;gap:12px;padding-bottom:24px}
+  .landing-intro-label{padding-top:0}
+  .landing-description{font-size:17px}
+  .landing-facts{grid-template-columns:1fr 1fr}
+  .landing-fact{padding:14px 12px 14px 0}
+  .landing-fact+.landing-fact{padding-left:14px}
+  .landing-fact:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:14px 0}
+}
+@media(max-width:420px){
+  .landing-stage{min-height:380px;height:58svh}
+  .landing-stage h1{font-size:34px}
+}
+
+
+
+@media(max-width:760px){
+  .chapter-bar.mobile-open .chapter-inner{align-items:stretch;padding-top:8px;padding-bottom:8px}
+  .chapter-bar.mobile-open .chapter-links{flex-wrap:wrap;overflow:visible}
+  .chapter-bar.mobile-open .chapter-links a{font-size:9px}
+}
+
+
+
+/* Unified portfolio system — shared across all project pages */
+:root{
+  --paper:#f5f4f0;--white:#fbfaf7;--surface:#fbfaf7;--ink:#20211f;--muted:#777873;
+  --line:#dcdad4;--portfolio-accent:#684a36;--portfolio-dark:#20211f;
+  --sans:Inter,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --page:min(1240px,88vw);--header:66px;
+  --brown:var(--portfolio-accent);--walnut:var(--portfolio-accent);--green:var(--portfolio-accent);
+  --purple:var(--portfolio-accent);--purple-deep:var(--portfolio-dark);--purple-soft:#eeeae4;
+  --dark:var(--portfolio-dark);--deep:var(--portfolio-dark);
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 58px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:none;width:100%;margin:0 auto}
+.wrap{width:var(--page);max-width:1240px;margin:0 auto}
+h2{font-size:clamp(34px,4.2vw,58px);line-height:1.04;letter-spacing:-.065em;font-weight:650;color:var(--ink)}
+h3{font-size:clamp(19px,1.8vw,22px);line-height:1.22;letter-spacing:-.04em;font-weight:650;color:var(--ink)}
+p{font-size:14px;line-height:1.8;color:#62645e}
+.eyebrow,.index,.caption,.tag,.spec-label,.meta-label{font:9px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.site-header{height:var(--header);padding:0 6vw;display:flex;align-items:center;justify-content:space-between;gap:24px;position:sticky;top:0;background:rgba(245,244,240,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:100}
+.brand{font-size:16px;font-weight:800;letter-spacing:-.05em;white-space:nowrap;color:var(--ink);text-decoration:none}
+.brand span{color:var(--portfolio-accent)}
+.header-meta{display:flex;align-items:center;gap:18px;color:var(--muted);font:9px var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.header-link{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;text-decoration:none}
+.header-link:hover{color:var(--portfolio-accent)}
+.chapter-bar{position:sticky;top:var(--header);z-index:90;background:rgba(245,244,240,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.chapter-bar::-webkit-scrollbar{display:none}
+.chapter-inner{width:var(--page);max-width:1240px;margin:auto;display:flex;align-items:center;gap:14px;min-height:50px;white-space:nowrap}
+.chapter-label{flex:0 0 auto;font:9px var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.chapter-links{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px 0;min-width:0;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.chapter-links::-webkit-scrollbar{display:none}
+.chapter-links a{flex:0 0 auto;padding:8px 10px;border:1px solid transparent;border-radius:2px;font:9px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#81817b;text-decoration:none;transition:background .2s,color .2s}
+.chapter-links a:hover{color:var(--portfolio-accent);background:#eeeae4}
+.chapter-links a.active{color:#fff;background:var(--portfolio-accent);border-color:var(--portfolio-accent)}
+.landing-stage{width:100%;height:100svh;min-height:520px;background:#050505;color:#f7f6f2;display:grid;place-items:center;overflow:hidden;position:relative}
+.landing-title{color:#f7f6f2;font-family:var(--sans);font-size:clamp(40px,5vw,68px);font-weight:700;line-height:1;letter-spacing:-.065em;text-align:center;margin:0;padding:20px}
+.project-summary{background:var(--paper);padding:48px 0 56px;border-bottom:1px solid var(--line)}
+.summary-wrap{width:var(--page);max-width:1240px;margin:0 auto}
+.summary-overview{display:grid;grid-template-columns:.68fr 1.32fr;gap:6vw;align-items:start;padding-bottom:34px;border-bottom:1px solid var(--line)}
+.summary-kicker{padding-top:7px;color:var(--portfolio-accent);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.summary-description{max-width:850px;margin:0 0 16px;color:#343531;font-size:clamp(19px,1.9vw,25px);line-height:1.5;letter-spacing:-.03em}
+.summary-note{max-width:650px;margin:0;padding-left:14px;border-left:2px solid var(--portfolio-accent);color:var(--muted);font:10px/1.8 var(--mono)}
+.summary-facts{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:0}
+.summary-fact{padding:17px 20px 6px 0;border-right:1px solid var(--line)}
+.summary-fact+.summary-fact{padding-left:22px}
+.summary-fact:last-child{border-right:0}
+.summary-fact span{display:block;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.summary-fact strong{font-size:13px;line-height:1.5;font-weight:600;color:var(--ink)}
+section{padding:88px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--header) + 58px)}
+.section-head{display:block;max-width:1000px;margin-bottom:40px}
+.section-head .index{display:block;color:var(--portfolio-accent);padding:0;margin-bottom:12px;white-space:normal}
+.section-head h2{margin:0 0 18px;max-width:960px}
+.section-head p{max-width:82ch;margin:0 0 12px}.section-head p:last-child{margin-bottom:0}
+.ph,.placeholder{background:#eeece6;border-color:#dfddd5}
+.ph::before,.ph::after,.placeholder::before,.placeholder::after{border-color:rgba(104,74,54,.13)}
+.ph.dark,.placeholder.dark,.dark-band{background:#242421;border-color:#242421}
+.ph.dark .ph-content strong,.placeholder.dark .placeholder-content strong{color:#d6c1aa}
+.ph.dark .ph-content span,.placeholder.dark .placeholder-content span{color:#d0cec7}
+.stat strong,.data b{color:var(--portfolio-accent)}
+.method .tag,.component .tag,.feature .tag,.sequence-item .n,.layer .num,.info span{color:var(--portfolio-accent)}
+.note{border-color:var(--line)}
+footer{background:#20211f;color:#d3d1ca;border:0;padding:34px 6vw 40px;display:flex;justify-content:space-between;gap:25px;font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.read-progress{position:fixed;z-index:120;left:0;top:0;height:3px;width:0;background:var(--portfolio-accent);pointer-events:none}
+.back-top{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border:1px solid #c9c4ba;background:rgba(251,250,247,.96);color:var(--portfolio-accent);display:grid;place-items:center;z-index:110;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;cursor:pointer}
+.back-top.visible{opacity:1;pointer-events:auto;transform:none}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}.reveal.in-view{opacity:1;transform:none}
+.skip-link{position:fixed;top:8px;left:8px;z-index:200;transform:translateY(-150%);background:#20211f;color:#fff;padding:10px 14px}.skip-link:focus{transform:translateY(0)}
+/* Alert feedback retains its semantic amber and red levels; the former purple base is removed. */
+.alert-level{background:#eeece6;border-top-color:var(--portfolio-accent)}
+.alert-level:nth-child(4){border-color:#b17d2c;background:#f4ecd9}
+.alert-level:nth-child(5),.alert-level:nth-child(6){background:#f1e5e1;border-color:#bb6655}
+.alert-level b{color:var(--portfolio-accent)}
+@media(max-width:900px){.chapter-inner{gap:10px}.chapter-label{display:none}}
+@media(max-width:760px){
+ :root{--page:88vw}
+ .site-header{padding:0 6vw}.header-meta{display:none}.header-link{font-size:8px}
+ .chapter-inner{width:94vw;min-height:48px}.chapter-links a{padding:8px 9px;font-size:8px}
+ .landing-stage{min-height:520px;height:100svh}.landing-title{font-size:clamp(38px,10vw,58px)}
+ .project-summary{padding:34px 0 42px}.summary-overview{grid-template-columns:1fr;gap:16px;padding-bottom:26px}
+ .summary-facts{grid-template-columns:1fr}.summary-fact,.summary-fact+.summary-fact{padding:14px 0;border-right:0;border-bottom:1px solid var(--line)}
+ .summary-fact:last-child{border-bottom:0}.wrap{width:88vw}
+ section{padding:65px 0}.note{grid-template-columns:1fr;gap:8px}footer{flex-direction:column;padding:28px 6vw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+
+.chapter-links:focus-visible{outline:2px solid var(--portfolio-accent);outline-offset:-2px}
+.chapter-links a:focus-visible{outline:2px solid var(--portfolio-accent);outline-offset:2px}
+
+</style>
+<link rel="stylesheet" href="project-case.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to case study</a>
+<div class="read-progress" id="readProgress" aria-hidden="true"></div>
+<div class="landing-stage light-hero" id="top"><img class="landing-image" src="assets/alert-eye/image-1.png" alt="AlertEye driver safety app identity"><h1 class="landing-title">AlertEye</h1></div>
+<header class="site-header">
+  <a class="brand" href="#top"><span>AlertEye</span> / DRIVER SAFETY</a>
+  <div class="header-meta">DROWSINESS MONITORING / UX DESIGN CASE STUDY</div>
+  <div class="header-actions">
+    <a class="header-link" href="index.html">Home</a>
+    <a class="header-link" href="design-yard.html">Design Yard</a>
+  </div>
+</header>
+<nav class="chapter-bar" aria-label="Case study chapters">
+  <div class="chapter-inner"><span class="chapter-label">On this page</span><div class="chapter-links" id="chapterLinks"></div></div>
+</nav>
+<section class="project-summary" aria-label="Project introduction">
+  <div class="summary-wrap">
+    <div class="summary-overview">
+      <div class="summary-kicker">UX design / Driver safety</div>
+      <div>
+        <p class="summary-description">A driver-safety app concept that uses a smartphone camera and an external infrared illuminator to monitor signs associated with drowsiness and deliver escalating alerts during a journey.</p>
+        <p class="summary-note">The project began as a team UX exploration and was developed further into a more defined monitoring and alert experience.</p>
+      </div>
+    </div>
+    <div class="summary-facts"><div class="summary-fact"><span>Project</span><strong>AlertEye / Driver safety app</strong></div><div class="summary-fact"><span>Focus</span><strong>Drowsiness monitoring</strong></div><div class="summary-fact"><span>Discipline</span><strong>UX design · Research · Interface</strong></div></div>
+  </div>
+</section>
+<main id="main-content">
+<section id="brief"><div class="wrap">
+  <div class="section-head"><span class="index">01 / Brief</span><h2>Recognising fatigue before it becomes a driving risk.</h2>
+    <p>The project began with a driver-safety brief: design a mobile application that uses smartphone technology to identify signs of driver drowsiness and alert the driver to potential danger. The starting point was the gap between recognising fatigue and responding to it. Drivers often rely on tea breaks, music, face washing or a short nap only after they begin to feel tired; the brief explored whether a system could identify visible signs earlier and prompt a safer response.</p>
+    <p>The central challenge was to make monitoring work in the conditions where it matters most—inside a moving vehicle, often at night—without turning the phone into another source of distraction.</p>
+  </div>
+  <div class="case-media"><img src="assets/alert-eye/image-2.png" alt="AlertEye brief and night-driving problem context" loading="lazy"></div>
+  <div class="caption"><span>Project brief</span><span>Driver drowsiness / Night driving</span></div>
+</div></section>
+
+<section id="overview"><div class="wrap">
+  <div class="section-head"><span class="index">02 / Overview</span><h2>A monitoring experience built around the moments before, during and after an alert.</h2>
+    <p>AlertEye brings together a monitoring setup, a drowsiness-detection concept and a graduated alert experience. The smartphone provides the interface and camera platform; an external IR illuminator is introduced to support facial monitoring in low-light conditions. The app then translates detected signs into prompts that become more noticeable as the user's state appears to worsen.</p>
+    <p>The later development expands the experience beyond detection. Navigation, rest-stop suggestions, voice assistance, emergency-contact support and driving history are considered as connected features around the core monitoring task.</p>
+  </div>
+  <div class="case-media"><img src="assets/alert-eye/image-3.png" alt="AlertEye system overview showing smartphone, IR illuminator and alerts" loading="lazy"></div>
+  <div class="caption"><span>System overview</span><span>Camera / IR illumination / App feedback</span></div>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <div class="section-head"><span class="index">03 / Research & market gaps</span><h2>Existing tools addressed drowsiness, but not consistently in the conditions drivers described.</h2>
+    <p>Secondary research reviewed existing drowsiness-alert applications and tangible driver-monitoring products. The apps used different approaches, including camera monitoring and device-orientation sensors. Testing highlighted practical limitations: some tools depended on sufficient ambient light, some responded late, and others were sensitive enough to produce imprecise results.</p>
+    <p>The wider scan also considered camera-based monitoring, wearables and levelling sensors. This helped frame a key question for AlertEye: could a phone-based experience remain accessible while improving its ability to monitor the driver after dark?</p>
+  </div>
+  <div class="grid-two">
+    <div><div class="case-media"><img src="assets/alert-eye/image-4.png" alt="Existing drowsiness monitoring applications comparison" loading="lazy"></div><div class="caption"><span>Application review</span><span>Competitor scan</span></div></div>
+    <div><div class="case-media"><img src="assets/alert-eye/image-5.png" alt="Detection technology landscape comparison" loading="lazy"></div><div class="caption"><span>Technology scan</span><span>Camera / Wearable / Sensor</span></div></div>
+  </div>
+  <div class="note"><strong>What the review revealed</strong><p>A camera-only approach can be constrained by low light, while orientation-based detection may not provide the facial cues needed to recognise blinking, yawning or changes in gaze. AlertEye therefore explored ways to support the camera rather than rely on a single signal.</p></div>
+</div></section>
+
+<section id="primary-research"><div class="wrap">
+  <div class="section-head"><span class="index">04 / Primary research</span><h2>Understanding how drivers experience fatigue on the road.</h2>
+    <p>Primary research included more than 15 driver interviews and an online survey with 30+ drivers. The enquiry covered common fears during night driving, awareness of drowsiness-monitoring tools and the methods drivers currently use when they begin to feel tired.</p>
+    <p>Visibility, animals, drowsiness and robbery appeared among the concerns recorded in the study. Drivers described practical coping methods such as stopping for tea, taking a power nap, listening to music or washing their face. The research also recorded very low awareness of dedicated drowsiness apps or add-on devices among the surveyed participants.</p>
+  </div>
+  <div class="stat-grid">
+    <div class="stat"><strong>15+</strong><span>Driver interviews</span></div>
+    <div class="stat"><strong>30+</strong><span>Online survey responses</span></div>
+    <div class="stat"><strong>0%</strong><span>Awareness recorded in the survey</span></div>
+  </div>
+  <div class="case-media"><img src="assets/alert-eye/image-6.png" alt="Primary research evidence from driver interviews and survey" loading="lazy"></div>
+  <div class="caption"><span>Driver interviews / Online survey</span><span>Research evidence</span></div>
+  <div class="grid-two" style="margin-top:28px">
+    <div class="feature"><span class="tag">OBSERVATION 01</span><h3>Night driving carries several kinds of uncertainty.</h3><p>Drivers described concerns around visibility, animals, personal security and drowsiness. Fatigue is one part of a broader night-driving experience.</p></div>
+    <div class="feature"><span class="tag">OBSERVATION 02</span><h3>Fatigue is often managed after it is felt.</h3><p>Tea breaks, music, face washing and short naps were among the coping methods recorded. These are reactive responses rather than continuous monitoring.</p></div>
+  </div>
+  <div class="note"><strong>Research note</strong><p>The sample counts and awareness figure are transcribed from the supplied project deck. Add the underlying survey question, respondent profile and interview details before presenting the findings as representative of a wider driver population.</p></div>
+</div></section>
+
+<section id="user-understanding"><div class="wrap">
+  <div class="section-head"><span class="index">05 / User understanding</span><h2>Designing for a driver who needs reassurance without another distraction.</h2>
+    <p>The project uses Prashanth Mehta as a representative persona: a 36-year-old IT manager in Noida who frequently works late and faces a long commute home. His primary concern is reaching home safely, particularly when fatigue builds during night-time travel.</p>
+    <p>His needs point to a focused experience: reliable monitoring, alerts that do not demand unnecessary interaction, and a sense that someone—or something—is helping him recognise when it is time to stop and rest.</p>
+  </div>
+  <div class="split">
+    <div><div class="case-media"><img src="assets/alert-eye/image-7.png" alt="User persona Prashanth Mehta" loading="lazy"></div></div>
+    <div>
+      <div class="callout">“I need to know when fatigue is affecting my driving—before I miss the signs myself.”</div>
+      <p><strong>Primary need:</strong> confidence that the monitoring system is active and able to bring attention to possible drowsiness.</p>
+      <p><strong>Experience requirement:</strong> alerts should be clear and timely, while the main monitoring interface stays minimal during the drive.</p>
+      <p><strong>Safety implication:</strong> the experience should encourage the driver to stop in a safe place when they are drowsy, rather than treating an alert as permission to continue.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Journey context</strong><p>The persona and scenario were used to frame a late-night commute in which the driver activates monitoring, receives an alert as signs of fatigue are detected, and is prompted to take an appropriate action.</p></div>
+</div></section>
+
+<section id="user-journey"><div class="wrap">
+  <div class="section-head"><span class="index">06 / User journey</span><h2>The experience needs to change as the signs of fatigue become more pronounced.</h2>
+    <p>The journey map divides the drive into monitoring activation, detection, first alert, escalated warning and acknowledgement. Each stage changes what the driver notices and what the interface should communicate. Early feedback is intended to be subtle; stronger signs call for a more noticeable warning and clearer guidance to stop and rest.</p>
+  </div>
+  <div class="case-media"><img src="assets/alert-eye/image-8.png" alt="Five-phase driver user journey map" loading="lazy"></div>
+  <div class="caption"><span>Journey mapping</span><span>Task / Thought / Emotion / Opportunity</span></div>
+  <div class="sequence" style="margin-top:28px">
+    <div class="sequence-item"><span class="n">01</span><div><h3>Monitoring activation</h3><p>The driver starts the app and positions the phone so the camera can observe the face. A simple active-state indicator should confirm that monitoring has begun.</p></div></div>
+    <div class="sequence-item"><span class="n">02</span><div><h3>Drowsiness detection</h3><p>The system looks for visible cues such as frequent blinking, prolonged eye closure, yawning or head movement. The interface should make the reason for a warning understandable.</p></div></div>
+    <div class="sequence-item"><span class="n">03</span><div><h3>First alert</h3><p>A gentle audio or visual prompt asks the driver to refocus, without requiring a complex interaction while the vehicle is moving.</p></div></div>
+    <div class="sequence-item"><span class="n">04</span><div><h3>Escalated warning</h3><p>If signs continue, the warning becomes more noticeable and can suggest a nearby rest stop or safe place to pull over.</p></div></div>
+    <div class="sequence-item"><span class="n">05</span><div><h3>Acknowledgement and reflection</h3><p>After the driver takes action, the app can summarise the alert and reinforce safer driving habits through a post-drive view.</p></div></div>
+  </div>
+</div></section>
+
+<section id="concept"><div class="wrap">
+  <div class="section-head"><span class="index">07 / Concept exploration</span><h2>Moving beyond the limits of a phone camera alone.</h2>
+    <p>Early concepts explored different ways to identify drowsiness. One direction relied on the smartphone camera to recognise facial expressions such as blinking, yawning and head movement. The concept was accessible because it used hardware already available on the phone, but the evaluation identified limitations in low-light conditions and when facial features were obscured by spectacles or camera placement.</p>
+    <p>A second direction introduced an external IR illuminator. This approach was selected for further development because infrared illumination could support facial visibility in a dark cabin, giving the monitoring concept a better basis for tracking eye and face cues after sunset.</p>
+  </div>
+  <div class="grid-two">
+    <div><div class="case-media"><img src="assets/alert-eye/image-9.png" alt="Phone-camera-only drowsiness detection concept" loading="lazy"></div><div class="caption"><span>Concept 01</span><span>Phone camera only</span></div></div>
+    <div><div class="case-media"><img src="assets/alert-eye/image-10.png" alt="Selected external infrared illuminator concept" loading="lazy"></div><div class="caption"><span>Concept 02 / Selected</span><span>External IR illumination</span></div></div>
+  </div>
+  <div class="note"><strong>Design decision</strong><p>The external IR direction addresses a specific weakness identified in the camera-only concept: visibility in a dark vehicle cabin. The supplied documents describe this as a design direction; they do not provide independent validation of detection accuracy or real-world safety performance.</p></div>
+</div></section>
+
+<section id="setup"><div class="wrap">
+  <div class="section-head"><span class="index">08 / Monitoring setup</span><h2>The phone and illuminator must work around the driver's field of view.</h2>
+    <p>The setup studies considered possible phone and sensor positions around the centre dashboard, console area, rear-view mirror and driver-side window. Placement matters because the camera needs a usable view of the driver's face while avoiding obstruction and unnecessary movement within the cabin.</p>
+  </div>
+  <div class="split">
+    <div><div class="case-media"><img src="assets/alert-eye/image-11.png" alt="In-car mounting and camera positioning study" loading="lazy"></div></div>
+    <div>
+      <div class="callout">The camera position is part of the interaction—not just a mounting detail.</div>
+      <p>The driver needs a setup that is easy to understand before moving off. The interface should guide positioning at the start of a trip, then keep the monitoring state visible without asking for repeated attention.</p>
+      <p>Any final mounting recommendation should be confirmed through visibility, vibration and distraction testing in a real vehicle.</p>
+    </div>
+  </div>
+  <div class="case-media"><img src="assets/alert-eye/image-12.png" alt="IR illuminator and low-light camera experiment" loading="lazy"></div>
+  <div class="caption"><span>IR illumination experiment</span><span>Low-light camera study</span></div>
+</div></section>
+
+<section id="architecture"><div class="wrap">
+  <div class="section-head"><span class="index">09 / Information architecture & task flow</span><h2>Organising the app around the driving task.</h2>
+    <p>The information architecture groups the experience into four primary areas: Start Driving, Navigation, Account and Settings. The start-driving area contains monitoring, alerts, voice assistance and Do Not Disturb controls. Navigation holds the route map and live-location sharing, while account features include profile information, emergency contacts, drive patterns, feedback and driving history.</p>
+    <p>The main task flow is deliberately focused: log in, reach the home screen, start driving, monitor, receive an alert when drowsiness is detected, take action and return to safe driving—or end the drive after reaching the destination.</p>
+  </div>
+  <div class="grid-two">
+    <div><div class="case-media"><img src="assets/alert-eye/image-13.png" alt="AlertEye information architecture" loading="lazy"></div><div class="caption"><span>Information architecture</span><span>Feature hierarchy</span></div></div>
+    <div><div class="case-media"><img src="assets/alert-eye/image-14.png" alt="AlertEye main driving task flow" loading="lazy"></div><div class="caption"><span>Main task flow</span><span>Core driving sequence</span></div></div>
+  </div>
+  <div class="case-media"><img src="assets/alert-eye/image-15.png" alt="Detailed user flow across normal and alert paths" loading="lazy"></div>
+  <div class="caption"><span>Detailed user flow</span><span>Normal path / Alert path</span></div>
+</div></section>
+
+<section id="alert-logic"><div class="wrap">
+  <div class="section-head"><span class="index">10 / Alert logic</span><h2>Feedback that becomes more explicit as the risk appears to increase.</h2>
+    <p>The project explored six feedback levels, ranging from low-intensity information to more urgent prompts. Early levels were intended to keep the driver engaged with minimal interruption; later levels introduced more noticeable beeps, visual flashes, rest-stop suggestions and emergency-contact actions.</p>
+    <p>The escalation model is a concept from the design work. Its thresholds, timing and suitability would need careful validation before any real-world deployment, particularly to avoid alerts that startle or distract a driver.</p>
+  </div>
+  <div class="alert-scale">
+    <div class="alert-level"><b>Level 0</b><strong>Daily context</strong><p>Low-intensity updates and information outside the active alert moment.</p></div>
+    <div class="alert-level"><b>Level 1</b><strong>Light engagement</strong><p>Daily prompts, music suggestions and low-priority interaction ideas.</p></div>
+    <div class="alert-level"><b>Level 2</b><strong>Safety reminder</strong><p>A reminder intended to reinforce the importance of driving attentively.</p></div>
+    <div class="alert-level"><b>Level 3</b><strong>Initial warning</strong><p>Low-frequency audio cue, rest-stop suggestion and journey-time context.</p></div>
+    <div class="alert-level"><b>Level 4</b><strong>Escalated alert</strong><p>More noticeable beep and visual feedback, with stronger guidance to stop safely.</p></div>
+    <div class="alert-level"><b>Level 5</b><strong>Emergency escalation</strong><p>Repeated alerting and emergency-contact communication as proposed in the concept.</p></div>
+  </div>
+  <div class="note"><strong>Safety consideration</strong><p>Alert frequency and escalation should be designed to minimise distraction. A drowsiness warning should guide the driver towards stopping in a safe location; it should not encourage continued driving simply because an alert has been acknowledged.</p></div>
+</div></section>
+
+<section id="wireframing"><div class="wrap">
+  <div class="section-head"><span class="index">11 / Wireframing & visual direction</span><h2>Keep the active driving screen quiet; make important alerts unmistakable.</h2>
+    <p>Wireframes translate the information architecture into screen-level structure. The design exploration covers start-driving, monitoring, navigation, account and settings screens, while the moodboard establishes the intended character of the interface: proactive, minimal, reliable, interactive, safe and companionable.</p>
+    <p>The visual direction balances a calm baseline with clear contrast for critical feedback. The interface should not compete with the road; the hierarchy needs to make the active state and the next important action easy to recognise.</p>
+  </div>
+  <div class="grid-two">
+    <div><div class="case-media"><img src="assets/alert-eye/image-16.png" alt="Early wireframe screens sequence" loading="lazy"></div><div class="caption"><span>Wireframes</span><span>Screen structure</span></div></div>
+    <div><div class="case-media"><img src="assets/alert-eye/image-17.png" alt="Visual direction and interaction moodboard" loading="lazy"></div><div class="caption"><span>Visual direction</span><span>Interaction character</span></div></div>
+  </div>
+  <div class="case-media"><img src="assets/alert-eye/image-18.png" alt="UI ideation and alert screen iterations" loading="lazy"></div>
+</div></section>
+
+<section id="interface"><div class="wrap">
+  <div class="section-head"><span class="index">12 / Interface design</span><h2>A night-oriented interface with clear, high-contrast feedback.</h2>
+    <p>The final visual direction uses a deep purple foundation with yellow and amber accents. The later deck describes a high-contrast neumorphic treatment: soft shadows give controls a tactile quality, while stronger colour contrast is reserved for alerts. A dark mode is intended for night use, with a light-mode alternative also explored.</p>
+    <p>The monitoring screen is designed to stay visually restrained while driving. A subtle pulsing indicator communicates that the system is active, and voice assistance is accessible through a floating action button. The goal is to make status and feedback understandable without requiring the driver to navigate through multiple screens.</p>
+  </div>
+  <div class="palette">
+    <div class="swatch" style="background:#260E3A">#260E3A</div>
+    <div class="swatch" style="background:#3B1E54">#3B1E54</div>
+    <div class="swatch light" style="background:#F9E45B">#F9E45B</div>
+    <div class="swatch light" style="background:#FABC3F">#FABC3F</div>
+  </div>
+  <div class="grid-two">
+    <div><div class="case-media"><img src="assets/alert-eye/image-19.png" alt="Dark-mode night driving interface" loading="lazy"></div><div class="caption"><span>Dark mode</span><span>Night-oriented interface</span></div></div>
+    <div><div class="case-media"><img src="assets/alert-eye/image-20.png" alt="Light-mode interface alternative" loading="lazy"></div><div class="caption"><span>Light mode</span><span>Alternative appearance</span></div></div>
+  </div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+  <div class="section-head"><span class="index">13 / Core screens & interaction</span><h2>Make the state of the drive clear at a glance.</h2>
+    <p>The interface work brings the key tasks into a single experience: starting a drive, monitoring the driver, navigating towards a destination and responding to a warning. The navigation concepts include route context, rest-area suggestions and road-related prompts. The monitoring screen prioritises an active-state signal and a minimal interaction surface.</p>
+  </div>
+  <div class="case-media"><img src="assets/alert-eye/image-21.png" alt="Final AlertEye screen flow" loading="lazy"></div>
+  <div class="caption"><span>Core app screens</span><span>Start / Monitor / Alert / Respond</span></div>
+  <div class="grid-three" style="margin-top:32px">
+    <div class="component"><span class="tag">01 / Start driving</span><h3>Prepare before the journey.</h3><p>Set up the monitoring session, confirm the camera position and access the route or driving settings before moving.</p></div>
+    <div class="component"><span class="tag">02 / Monitoring</span><h3>Keep the active state visible.</h3><p>A restrained status indicator and voice-assistant access help communicate that monitoring is running without filling the screen with controls.</p></div>
+    <div class="component"><span class="tag">03 / Alert response</span><h3>Make the next action obvious.</h3><p>Escalated feedback should communicate the concern clearly and guide the driver towards pulling over safely when drowsiness is detected.</p></div>
+  </div>
+  <div class="case-media"><img src="assets/alert-eye/image-22.png" alt="Navigation and road-prompt screen sequence" loading="lazy"></div>
+  <div class="caption"><span>Navigation concepts</span><span>Route / Rest area / Road prompts</span></div>
+</div></section>
+
+<section id="final-visualisation"><div class="wrap">
+  <div class="section-head"><span class="index">14 / Final visualisation</span><h2>AlertEye brings monitoring and timely guidance into one driving experience.</h2>
+    <p>The final presentation should show the app as it would be used inside a vehicle: the phone mounted within reach and view, the external IR illuminator supporting the camera in low-light conditions, and the interface providing clear monitoring and alert feedback. Together, these elements express the project's central proposition—a more proactive way to recognise possible drowsiness and encourage a safer response.</p>
+    <p>AlertEye remains a design concept in the supplied documentation. The presented screens and detection approach should not be described as a validated driver-monitoring or accident-prevention system.</p>
+  </div>
+  <div class="case-media"><img src="assets/alert-eye/image-23.png" alt="Final AlertEye in-car monitoring visual" loading="lazy"></div>
+  <div class="caption"><span>AlertEye / Final presentation</span><span>In-car monitoring setup</span></div>
+  
+</div></section>
+</main>
+<footer class="case-prev-next-footer" aria-label="Project navigation"><div class="footer-nav-grid"><div></div><a class="footer-nav-card footer-nav-next" href="Vrsa_Unified_Portfolio_UI.html"><span class="footer-nav-label">Next Project →</span><span class="footer-nav-title">Vrṣa — Micromobility</span></a></div></footer>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+<script>
+(() => {
+  const sections = [...document.querySelectorAll('main > section')];
+  const linksRoot = document.getElementById('chapterLinks');
+  const progress = document.getElementById('readProgress');
+  const backTop = document.getElementById('backTop');
+  const labels = sections.map((section, index) => {
+    if (!section.id) section.id = `chapter-${index + 1}`;
+    const indexText = section.querySelector('.index')?.textContent || '';
+    return indexText.replace(/^\s*\d+\s*\/\s*/, '').trim() || `Chapter ${index + 1}`;
+  });
+  sections.forEach((section, index) => {
+    const link = document.createElement('a');
+    link.href = `#${section.id}`;
+    link.textContent = `${String(index + 1).padStart(2, '0')} ${labels[index]}`;
+    linksRoot.appendChild(link);
+  });
+  const links = [...linksRoot.querySelectorAll('a')];
+  linksRoot.setAttribute('tabindex', '0');
+  linksRoot.setAttribute('aria-label', 'Case study sections. Use the mouse wheel here to scroll horizontally.');
+  const chapterBar = document.querySelector('.chapter-bar');
+  if (chapterBar) {
+    chapterBar.addEventListener('wheel', event => {
+      const maxScroll = linksRoot.scrollWidth - linksRoot.clientWidth;
+      if (maxScroll <= 0) return;
+      const verticalIntent = Math.abs(event.deltaY) > Math.abs(event.deltaX);
+      if (!verticalIntent) return; // Preserve native horizontal trackpad scrolling.
+      const canMove = event.deltaY > 0
+        ? linksRoot.scrollLeft < maxScroll - 1
+        : linksRoot.scrollLeft > 1;
+      if (!canMove) return; // At either end, allow the page itself to continue scrolling.
+      event.preventDefault();
+      linksRoot.scrollLeft += event.deltaY;
+    }, { passive: false });
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0}%`;
+    backTop.classList.toggle('visible', window.scrollY > window.innerHeight + 150);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const active = links.find(link => link.hash === `#${entry.target.id}`);
+        links.forEach(link => {
+          const isActive = link === active;
+          link.classList.toggle('active', isActive);
+          if (isActive) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        if (active) {
+          const container = linksRoot;
+          const itemRect = active.getBoundingClientRect();
+          const containerRect = container.getBoundingClientRect();
+          const isClipped = itemRect.left < containerRect.left + 2 || itemRect.right > containerRect.right - 2;
+          if (isClipped) {
+            const targetLeft = container.scrollLeft +
+              (itemRect.left - containerRect.left) -
+              (container.clientWidth - itemRect.width) / 2;
+            container.scrollTo({ left: targetLeft, behavior: reducedMotion ? 'auto' : 'smooth' });
+          }
+        }
+      });
+    }, { rootMargin: '-22% 0px -65% 0px', threshold: 0 });
+    sections.forEach(section => spy.observe(section));
+    if (!reducedMotion) {
+      const reveal = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in-view');
+          reveal.unobserve(entry.target);
+        });
+      }, { threshold: .08, rootMargin: '0px 0px -30px 0px' });
+      document.querySelectorAll('main section .section-head, main section .ph, main section .placeholder, main section .note, main section .stat-grid, main section .data-grid, main section .sequence, main section .alert-scale, main section .palette, main section .grid-two, main section .grid-three, main section .method-grid, main section .challenge-grid, main section .layers, main section .material-strip, main section table').forEach(el => {
+        el.classList.add('reveal');
+        reveal.observe(el);
+      });
+    }
+  }
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }));
+})();
+</script>
+</body></html>
