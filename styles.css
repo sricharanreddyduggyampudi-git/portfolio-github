@@ -2097,6 +2097,8 @@ p {
 .live-market-highlight {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
+  width: fit-content;
   gap: 8px;
   margin-top: 2px;
   padding: 7px 14px;
