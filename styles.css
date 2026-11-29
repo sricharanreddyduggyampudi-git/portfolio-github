@@ -2121,3 +2121,10 @@ p {
   border-top: var(--divider-subtle);
   margin-top: clamp(24px, 4vw, 56px);
 }
+mark.key {
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  padding: 0;
+  border-radius: 0;
+}

@@ -204,6 +204,15 @@ p:last-child {
   margin: 0 0 20px !important;
 }
 
+/* Key Phrase Emphasis for Scannable Project Case Study Text */
+mark.key {
+  background: transparent;
+  color: #111111;
+  font-weight: 700;
+  padding: 0;
+  border-radius: 0;
+}
+
 .eyebrow, .index, .section-no, .section-index, .tag,
 .project-eyebrow, .summary-kicker, .landing-intro-label {
   font-size: 0.8rem !important;
