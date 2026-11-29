@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#F1F1F1" name="theme-color"/>
+<title>Package Drinking Water Bottle — Sri Charan Reddy</title>
+<style>
+:root{
+  --paper:#F1F1F1;--surface:#FFFFFF;--ink:#111111;--muted:#4A4A4A;
+  --line:rgba(0,0,0,0.12);--accent:#111111;--accent-soft:rgba(0,0,0,0.06);
+  --mono:Courier,"Courier New",monospace;--sans:'Cabinet Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --header:68px;--page:min(1240px,88vw);--ease:cubic-bezier(.2,.75,.25,1)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:#1E1E1E;font-family:var(--mono);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:#111111;color:#FFFFFF}
+.read-progress{position:fixed;inset:0 auto auto 0;width:0;height:3px;background:#111111;z-index:200}
+.landing-stage{width:100%;height:100svh;min-height:540px;position:relative;display:flex;align-items:flex-end;justify-content:flex-start;overflow:hidden;background:#060E15;color:#FFFFFF}
+.landing-kicker{position:absolute;left:6vw;top:6vh;z-index:2;font-family:var(--sans);font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.site-header{height:var(--header);padding:0 6vw;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;background:rgba(241,241,241,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:120}
+main{max-width:none}
+.wrap{width:var(--page);margin:0 auto}
+.project-intro{width:var(--page);margin:0 auto;padding:clamp(48px,6vw,76px) 0}
+.project-intro-grid{display:grid;grid-template-columns:.65fr 1.35fr;gap:5vw;align-items:start}
+.project-eyebrow{padding-top:8px}
+.project-description{max-width:68ch;margin:0}
+.project-note{max-width:650px;margin:16px 0 0}
+.project-meta{display:grid;grid-template-columns:repeat(3,1fr);margin-top:42px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.project-meta-item{padding:16px 20px 17px 0}
+.project-meta-item+.project-meta-item{border-left:1px solid var(--line);padding-left:22px}
+.project-meta-item span{display:block;font-size:.76rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.project-meta-item strong{font-size:.96rem;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.section-no{display:block;margin-bottom:10px}
+.section-head{display:block;max-width:980px}
+.grid-two,.board,.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid-three,.directions,.method-grid,.challenge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.back-top{position:fixed;right:24px;bottom:24px;z-index:110;width:42px;height:42px;display:grid;place-items:center;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.back-top.visible{opacity:1;pointer-events:auto;transform:none}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s var(--ease),transform .65s var(--ease)}.reveal.in-view{opacity:1;transform:none}
+@media(max-width:900px){:root{--page:90vw}.header-meta{display:none}.project-intro-grid{grid-template-columns:1fr;gap:18px}.project-eyebrow{padding:0}.project-note{margin-top:14px}}
+@media(max-width:760px){:root{--header:64px;--page:88vw}.landing-stage{min-height:420px}.project-intro{width:88vw}.project-meta{grid-template-columns:1fr;margin-top:30px}.project-meta-item,.project-meta-item+.project-meta-item{padding:13px 0;border-left:0;border-bottom:1px solid var(--line)}.project-meta-item:last-child{border-bottom:0}.split,.grid-two,.board,.product-grid,.grid-three,.directions,.method-grid,.challenge-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.back-top{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+<link rel="stylesheet" href="project-case.css">
+<style>
+html{scroll-padding-top:calc(var(--header) + 20px) !important}
+section,.section{scroll-margin-top:calc(var(--header) + 20px) !important}
+.landing-stage.landing-water{background:#060E15 !important}
+.landing-stage.landing-water .landing-image{object-fit:contain !important;background:#060E15}
+
+/* Unified 16:9 contain frames with exact per-image background matching */
+body.wb-page .case-media.wb-frame,
+body.wb-page .final-visual.wb-frame{
+  aspect-ratio:16 / 9 !important;
+  width:100% !important;
+  max-width:none !important;
+  height:auto !important;
+  min-height:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  border-radius:var(--radius-md) !important;
+  border:1px solid rgba(0,0,0,0.09) !important;
+  margin-top:0;
+}
+body.wb-page .wb-frame-top{margin-top:28px !important}
+body.wb-page .case-media.wb-frame img,
+body.wb-page .final-visual.wb-frame img{
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  aspect-ratio:auto !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  display:block !important;
+  border-radius:0 !important;
+}
+
+/* Exact matched image background themes */
+body.wb-page .wb-bg-studio{background:linear-gradient(180deg,#C7C8C3 0%,#DBDCD7 100%) !important}
+body.wb-page .wb-bg-white{background:#FFFFFF !important}
+body.wb-page .wb-bg-cad-sip{background:#060E15 !important}
+body.wb-page .wb-bg-cad-black{background:#000000 !important}
+body.wb-page .wb-bg-cad-navy{background:#03101C !important}
+body.wb-page .wb-bg-drawing{background:#FFFFFF !important;padding:clamp(8px,1.4vw,18px) !important}
+body.wb-page .wb-bg-mould{background:linear-gradient(180deg,#4E4C48 0%,#211F20 100%) !important}
+</style>
+</head>
+<body class="wb-page">
+<div class="read-progress" id="readProgress"></div>
+<!-- HERO / LANDING -->
+<div aria-label="Package Drinking Water Bottle 600 ml landing visual" class="landing-stage landing-water" id="top">
+<img class="landing-image" src="assets/water-bottle/hero image 1sip.png" alt="Package Drinking Water Bottle 600 ml glass render"/>
+<span class="landing-kicker">PRODUCT DEVELOPMENT / 600 ML</span>
+<h1 class="landing-title">Package Drinking<br/>Water Bottle</h1>
+</div>
+<header class="site-header">
+<a class="brand" href="#top"><span>Package Drinking Water Bottle</span> / PRODUCT DEVELOPMENT</a>
+<div class="header-meta">600 ML · BOTTLE + BLOW MOULD</div>
+<div class="header-actions">
+<a class="header-action" href="index.html">Home</a>
+<a class="header-action" href="design-yard.html">Design Yard</a>
+</div>
+</header>
+<main id="main-content">
+<section aria-label="Project introduction" class="project-intro">
+<div class="project-intro-grid">
+<div class="project-eyebrow">Product design / 600 ml</div>
+<div>
+<p class="project-description">A 600 ml water bottle taken from a client reference to a finished physical sample.</p>
+<p class="project-note">Reference → CAD → mould → bottle</p>
+</div>
+</div>
+<div class="project-meta">
+<div class="project-meta-item"><span>PROJECT</span><strong>Package Drinking Water Bottle</strong></div>
+<div class="project-meta-item"><span>DESIGN</span><strong>Bottle + blow mould</strong></div>
+<div class="project-meta-item"><span>MY ROLE</span><strong>Bottle CAD · Mould CAD</strong></div>
+</div>
+</section><section>
+<div class="wrap">
+<div class="section-head">
+<div class="section-no">01 / REFERENCE</div>
+<h2>Starting with the client's visual.</h2>
+<p>The client shared an AI visual, followed by a ripple-style bottle reference. The final image became the direction for the bottle.</p>
+</div>
+<div class="grid-three">
+<div>
+<div class="case-media wb-frame wb-bg-studio"><img src="assets/water-bottle/01_client_visual.jpg.jpg" alt="Client initial AI visual concept" loading="lazy"/></div>
+<div class="caption"><span>CLIENT REFERENCE</span><span>INITIAL IDEA</span></div>
+</div>
+<div>
+<div class="case-media wb-frame wb-bg-white"><img src="assets/water-bottle/02_ripple_reference.jpg.jpg" alt="Existing ripple bottle reference detail" loading="lazy"/></div>
+<div class="caption"><span>BOTTLE REFERENCE</span><span>RIPPLE DETAIL</span></div>
+</div>
+<div>
+<div class="case-media wb-frame wb-bg-white"><img src="assets/water-bottle/03_final_direction.jpg.jpg" alt="Final AI visual direction for bottle" loading="lazy"/></div>
+<div class="caption"><span>FINAL DIRECTION</span><span>CLIENT VISUAL</span></div>
+</div>
+</div>
+<div class="wb-frame-top">
+<div class="case-media wb-frame wb-bg-white"><img src="assets/water-bottle/04_bottle_views.jpg.jpg" alt="Generated front and side views of the bottle" loading="lazy"/></div>
+<div class="caption"><span>AI VISUALISATION</span><span>FRONT / SIDE VIEWS</span></div>
+</div>
+</div>
+</section><section>
+<div class="wrap">
+<div class="section-head">
+<div class="section-no">02 / CAD MODELS</div>
+<h2>From the image to 3D.</h2>
+<p>I modelled the 600 ml bottle in Fusion 360, then created its matching blow-mould model. The bottle CAD was shared with the client for feedback.</p>
+</div>
+<div class="grid-two">
+<div>
+<div class="case-media wb-frame wb-bg-cad-sip"><img src="assets/water-bottle/05_bottle_cad.jpg.png" alt="600 ml bottle 3D CAD model in Fusion 360" loading="lazy"/></div>
+<div class="caption"><span>BOTTLE CAD</span><span>FUSION 360</span></div>
+</div>
+<div>
+<div class="case-media wb-frame wb-bg-cad-black"><img src="assets/water-bottle/06_blow_mould_cad.jpg.png" alt="Matching blow-mould 3D CAD model in Fusion 360" loading="lazy"/></div>
+<div class="caption"><span>MOULD CAD</span><span>FUSION 360</span></div>
+</div>
+</div>
+<div class="grid-two" style="margin-top:24px">
+<div>
+<div class="case-media wb-frame wb-bg-cad-navy"><img src="assets/water-bottle/07_bottle_cad_views.jpg.png" alt="Bottle CAD orthographic technical views" loading="lazy"/></div>
+<div class="caption"><span>BOTTLE MODEL</span><span>TECHNICAL VIEWS</span></div>
+</div>
+<div>
+<div class="case-media wb-frame wb-bg-cad-black"><img src="assets/water-bottle/08_mould_cad_detail.jpg.png" alt="Blow mould cavity detail CAD view" loading="lazy"/></div>
+<div class="caption"><span>BLOW MOULD</span><span>DETAIL VIEW</span></div>
+</div>
+</div>
+<div class="wb-frame-top">
+<div class="case-media wb-frame wb-bg-drawing"><img src="assets/water-bottle/bottle drawing.png" alt="Package Drinking Water Bottle 2D orthographic engineering drawing with dimensions" loading="lazy"/></div>
+<div class="caption"><span>BOTTLE DRAWING</span><span>DIMENSIONS &amp; ORTHOGRAPHIC VIEWS</span></div>
+</div>
+</div>
+</section><section>
+<div class="wrap">
+<div class="section-head">
+<div class="section-no">03 / PHYSICAL MOULD</div>
+<h2>The mould, made physical.</h2>
+<p>The mould designer handled the machine-attachment changes, and the mould was then manufactured.</p>
+</div>
+<div>
+<div class="case-media wb-frame wb-bg-mould"><img src="assets/water-bottle/09_physical_mould.jpg.jpeg" alt="Manufactured physical blow mould tool" loading="lazy"/></div>
+<div class="caption"><span>PHYSICAL MOULD</span><span>MANUFACTURED TOOL</span></div>
+</div>
+</div>
+</section><section>
+<div class="wrap">
+<div class="section-head">
+<div class="section-no">04 / FINAL BOTTLE</div>
+<h2>And here is the bottle.</h2>
+<p>The physical mould was used to produce the 600 ml bottle sample.</p>
+</div>
+<div class="final-visual wb-frame wb-bg-white">
+<img src="assets/water-bottle/11_final_bottle.jpg.png" alt="Finished physical 600 ml water bottle sample" loading="lazy"/>
+</div>
+<div class="caption"><span>FINAL OUTCOME</span><span>600 ML BOTTLE SAMPLE</span></div>
+<div class="grid-two" style="margin-top:24px">
+<div>
+<div class="case-media wb-frame wb-bg-white"><img src="assets/water-bottle/12_bottle_views.jpg.png" alt="Physical 600 ml bottle front and side photographs" loading="lazy"/></div>
+<div class="caption"><span>PHYSICAL SAMPLE</span><span>FRONT / SIDE</span></div>
+</div>
+<div>
+<div class="case-media wb-frame wb-bg-white"><img src="assets/water-bottle/13_bottle_detail.jpg.png" alt="Close-up detail of the physical bottle ripple surface" loading="lazy"/></div>
+<div class="caption"><span>PHYSICAL SAMPLE</span><span>DETAIL</span></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="case-prev-next-footer" aria-label="Project navigation">
+<div class="footer-nav-grid">
+<a class="footer-nav-card footer-nav-prev" href="Strikefly_ChapterNav_Updated.html"><span class="footer-nav-label">← Previous Project</span><span class="footer-nav-title">Strikefly</span></a>
+<a class="footer-nav-card footer-nav-next" href="VIVUS_ChapterNav_Updated.html"><span class="footer-nav-label">Next Project →</span><span class="footer-nav-title">VIVUS</span></a>
+</div>
+</footer>
+<button aria-label="Back to top" class="back-top" id="backTop">↑</button>
+<script>
+(() => {
+  const sections = [...document.querySelectorAll('main > section:not(.project-intro)')];
+  const progress = document.getElementById('readProgress');
+  const backTop = document.getElementById('backTop');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  sections.forEach((section, index) => {
+    section.id = `chapter-${index + 1}`;
+  });
+
+  const updateProgress = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${max > 0 ? window.scrollY / max * 100 : 0}%`;
+    backTop.classList.toggle('visible', window.scrollY > 500);
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: .08 });
+    document.querySelectorAll(
+      'main > section:not(.project-intro) .section-head,' +
+      'main > section:not(.project-intro) .case-media,' +
+      'main > section:not(.project-intro) .final-visual,' +
+      'main > section:not(.project-intro) .split,' +
+      'main > section:not(.project-intro) .grid-two,' +
+      'main > section:not(.project-intro) .grid-three'
+    ).forEach(element => {
+      element.classList.add('reveal');
+      revealObserver.observe(element);
+    });
+  }
+
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+})();
+</script>
+</body>
+</html>
